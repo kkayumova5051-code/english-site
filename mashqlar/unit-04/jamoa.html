@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Unit 4 Team Challenge</title>
+<style>:root{--bg:#f4f0ff;--ink:#1c1740;--card:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15122e;--ink:#f1eeff;--card:#241f4a;color-scheme:dark}}:root[data-theme=dark]{--bg:#15122e;--ink:#f1eeff;--card:#241f4a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:0 14px 30px}h1{text-align:center;font-size:clamp(34px,7vw,56px);margin:14px 0;color:#d6246e}
+#board{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--bg);padding:8px 0}
+.team{background:var(--t);color:#fff;border-radius:14px;padding:6px;text-align:center;border:5px solid transparent;cursor:pointer}.team.on{border-color:#ffd60a}
+.team input{width:100%;background:none;border:0;color:#fff;font:700 16px system-ui;text-align:center}.team b{font-size:30px}
+section{background:var(--card);border:4px solid var(--c);border-radius:22px;padding:0 16px 16px;margin:20px 0;overflow:hidden}h2{background:var(--c);color:#fff;margin:0 -16px 12px;padding:12px 16px}
+button{font:700 17px system-ui;background:var(--c,#5b34d6);color:#fff;border:0;border-radius:99px;padding:9px 18px;margin:4px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.q{border-top:2px dashed var(--c);padding:10px 0}button.ok{background:#0f7a43;opacity:1;outline:4px solid #ffd60a}button.no{background:#c0233f;opacity:1}
+details{background:var(--bg);border-radius:12px;padding:10px;margin:8px 0}summary{cursor:pointer;font-weight:700}</style>
+<a href="../../index.html#unit-4" style="display:inline-block;margin:10px 16px;padding:10px 0;font:600 16px system-ui,sans-serif;color:inherit">← Saytga qaytish</a>
+<main><h1>Unit 4 Team Challenge</h1><div id=board></div>
+<section style="--c:#5b34d6"><h2>How to play</h2><p>Make 2–4 teams of 4. With fewer than four, delete the names of the unused teams (3 and 4). Give each student a role: <b>leader</b> (keeps everyone talking), <b>recorder</b> (writes notes), <b>speaker</b> (gives the answer), <b>checker</b> (finds evidence). Change roles each round.</p><p>The yellow border shows whose turn it is. Discuss for 30 seconds, then tap one answer. A correct answer earns 10 points and the turn passes on. Tap a team to choose it.</p><button data-s=30>30 seconds</button><button data-s=60>1 minute</button><button data-s=300>5 minutes</button> <b id=clock></b></section>
+<div id=rounds></div>
+<section style="--c:#8a2be2"><h2>Finish</h2><button id=win>Show the winner</button> <button id=reset>New game</button><p id=res></p><p><b>Individual check:</b> each student writes one new term, one fact and one thing they contributed to the team.</p></section></main>
+<script>
+const $=i=>document.getElementById(i),K='unit4Teams',col=['#c0246a','#1565c0','#0b7a55','#a84e00'];
+let S={n:['Team 1','Team 2','Team 3','Team 4'],p:[0,0,0,0],turn:0,d:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+col.forEach((c,i)=>{const d=document.createElement('div');d.className='team';d.style.setProperty('--t',c);d.innerHTML='<input aria-label="Team name"><b></b>';const x=d.firstChild;x.value=S.n[i];x.oninput=()=>{S.n[i]=x.value;save()};d.onclick=()=>{S.turn=i;save();show()};$('board').append(d)});
+function show(){[...$('board').children].forEach((d,i)=>{d.classList.toggle('on',i==S.turn);d.querySelector('b').textContent=S.p[i]})}
+const next=()=>{const used=S.p.map((p,i)=>i).filter(i=>i<2||S.n[i]!=='');S.turn=used[(used.indexOf(S.turn)+1)%used.length]};
+function sec(title,c,body){const s=document.createElement('section');s.style.setProperty('--c',c);s.innerHTML='<h2>'+title+'</h2>'+body;$('rounds').append(s);return s}
+// question rounds: [question, options, correct index, evidence]
+function quiz(id,title,c,intro,qs){const s=sec(title,c,intro);qs.forEach(([q,o,a,why],i)=>{const k=id+i,d=document.createElement('div');d.className='q';d.innerHTML='<p><b>'+(i+1)+'. '+q+'</b></p>';const bs=o.split(';').map((t,n)=>{const b=document.createElement('button');b.textContent=t;d.append(b);b.onclick=()=>{S.d[k]=n;if(n==a)S.p[S.turn]+=10;next();save();paint();show()};return b});const e=document.createElement('p');d.append(e);
+function paint(){const v=S.d[k];bs.forEach((b,n)=>{b.disabled=v!==undefined;b.className=v===undefined?'':n==a?'ok':n==v?'no':''});e.textContent=v===undefined?'':why}paint();s.append(d)});return s}
+quiz('v','Round 1: Vocabulary race','#c0246a','',[
+['A five-year bank loan is mainly a…','non-current liability;current asset;equity item',0,'It is due after more than a year.'],['Profit kept in the business is…','dividends;retained earnings;inventory',1,'It stays in equity.'],['A trademark is…','tangible;current;intangible',2,'It has no physical form.'],['The bank that lends money is the…','lender;borrower;debtor',0,'It lends.'],['Assets 500, liabilities 200. Equity is…','700;300;200',1,'500 − 200 = 300.'],['Choose the correct phrase.','many equipments;an equipment;a lot of equipment',2,'Equipment is uncountable.']]);
+quiz('r','Round 2: Reading detectives','#1565c0','<p>The checker must point to the proof.</p><p><b>The taxi company.</b> Sherzod’s taxi company owns six cars and rents its office. It bought the cars with a bank loan, to be repaid over four years. A hotel pays the company at the end of each month for trips already made. Last year one passenger took the company to court. The judge has not decided yet, and the company may have to pay.</p>',[
+['The office is…','rented;owned;sold',0,'It rents its office.'],['Unpaid hotel trips are…','accounts payable;accounts receivable;equity',1,'The hotel owes the company.'],['The court case is a possible obligation.','True;False;Not given',0,'The judge has not decided.'],['The company made a profit last year.','True;False;Not given',2,'Profit is not mentioned.']]);
+const audio='Team, four things happened today. We bought medicines on credit. The owner put more money into the business. We paid part of the bank loan. A customer paid us in advance for equipment we will deliver next month.';
+const l=quiz('l','Round 3: Listening mission','#0b7a55','<p>What happens to each item?</p><button id=play>Play recording</button><details><summary>No sound? Teacher reads this</summary><p>'+audio+'</p></details>',[
+['Buying on credit: inventory rises and…','liabilities rise;equity rises;cash falls',0,'We owe the supplier.'],['The owner’s money increases cash and…','liabilities;equity;expenses',1,'It is investment.'],['Paying the loan reduces cash and…','equity;inventory;liabilities',2,'The debt is smaller.'],['The advance payment creates a…','liability;loss;non-current asset',0,'Goods are still owed.']]);
+function judged(s){const d=document.createElement('p');d.append('Teacher’s points for the team in turn: ');[5,10,15,20].forEach(n=>{const b=document.createElement('button');b.textContent='+'+n;b.onclick=()=>{S.p[S.turn]+=n;next();save();show()};d.append(b)});s.append(d)}
+const sp=sec('Round 4: Speaking relay','#a84e00','<p>Every member says at least two sentences. No reading aloud. Teacher gives up to 5 points each for ideas, vocabulary, accuracy and teamwork.</p><p id=topic><b>Draw a topic.</b></p><button id=draw>Draw topic</button>');judged(sp);
+const cs=sec('Round 5: Case study court','#b02a2a','<p>Choose a case. Give a decision, two reasons and one solution. Score up to 5 each for decision, reasons, solution and teamwork.</p>'+[
+['Buy the bakery?','Its assets are 200 million and its liabilities 170 million. The seller says the customers are very loyal.','Equity is only 30 million. Check the debts and cash flow; loyalty is not a recorded asset.'],['The lawsuit','A customer is suing the company. The owner wants to keep it out of the report.','Do not hide it. Assess how likely payment is and record or disclose it as the standards require.'],['Loan or investor?','A pharmacy needs a new refrigerator system.','A loan adds a liability with fixed payments; an investor adds equity but shares control.']].map(([t,x,a])=>'<div class=q><h3>'+t+'</h3><p>'+x+'</p><details><summary>Possible solution</summary><p>'+a+'</p></details></div>').join(''));judged(cs);
+const topics=['Sell your business: describe its assets to a buyer.','Explain current and non-current items using a school.','Should brand names always appear in the balance sheet?','Explain the accounting equation as a team.','Loans or owners’ money: which would you choose?','Act out an accountant explaining equity to a client.'];
+$('draw').onclick=()=>$('topic').textContent=topics[Math.random()*topics.length|0];
+$('play').onclick=()=>{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(audio);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)};
+let tm;document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{clearInterval(tm);let n=+b.dataset.s;const f=()=>$('clock').textContent=n?Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'Time is up';f();tm=setInterval(()=>{n--;f();if(n<=0)clearInterval(tm)},1000)});
+$('win').onclick=()=>{const m=Math.max(...S.p);$('res').textContent=m?'Winner: '+S.n.filter((x,i)=>S.p[i]==m).join(' and ')+' with '+m+' points!':'No points yet.'};
+let sure;$('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Tap again to clear scores';return}S.p=[0,0,0,0];S.d={};S.turn=0;save();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}location.hash='';$('rounds').innerHTML='';location.reload()};
+show();
+</script>

@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Unit 2 Career Quest</title>
+<style>:root{--bg:#effbff;--ink:#132238;--card:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b2d;--ink:#eaf3ff;--card:#1b2b45;color-scheme:dark}}:root[data-theme=dark]{--bg:#0f1b2d;--ink:#eaf3ff;--card:#1b2b45;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:14px}
+h1{text-align:center;color:#d0246f;font-size:clamp(34px,8vw,52px);margin:8px}#map{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button{font:700 17px system-ui;border:0;border-radius:14px;padding:11px 16px;background:var(--c);color:#fff;cursor:pointer}
+#box{--c:#6630d9;background:var(--card);border:5px solid var(--c);border-radius:26px;padding:18px;margin-top:14px}#box button{display:block;width:100%;margin:8px 0;text-align:left}
+#bar{height:14px;background:#8883;border-radius:9px;overflow:hidden}#bar i{display:block;height:100%;background:var(--c)}label{display:block;margin:8px 0}.text{background:var(--bg);border-radius:14px;padding:12px}</style>
+<a href="../../index.html#unit-2" style="display:inline-block;margin:10px 16px;padding:10px 0;font:600 16px system-ui,sans-serif;color:inherit">← Saytga qaytish</a>
+<main><h1>Unit 2 Career Quest</h1><div id=map></div><div id=box aria-live=polite></div></main>
+<script>
+const box=document.getElementById('box');
+const L=[['Vocabulary','#c2246a'],['Reading','#1763c6'],['Listening','#0a7a57'],['Case study','#a94d00'],['Speaking','#6630d9']];
+const read='<p class=text><b>Bobur’s first month.</b> Bobur is an intern at an audit firm. He expected to judge companies on his first day. Instead, he learned to organise workpapers. His manager says every conclusion needs evidence. In the third week Bobur noticed that one receipt had no date. He asked the client for a copy, which solved the problem. Now he writes down every question before he leaves the office.</p>';
+const audio='Welcome to the payroll team. We pay salaries on the twenty-fifth. Send me all changes by the eighteenth. Before you calculate, check each employee’s working days. Never email salary details to a colleague. Use the secure system.';
+const Q=[[
+['A person who records daily transactions is a…',['bookkeeper','consultant','buyer'],'Think of the ledger.'],['Comparing two sets of records is…',['reconciliation','payroll','filing'],'The bank version is common.'],['A seller’s request for payment is an…',['invoice','audit','asset'],'It shows quantities and prices.'],['The last possible time is the…',['deadline','payday','balance'],'Do not miss it.'],['Rules that protect company assets are…',['internal control','advisory services','trial balances'],'It works inside the company.']],
+[['Where does Bobur work?',['At an audit firm','At a bank','At a shop'],'First sentences.'],['What did he learn first?',['To organise workpapers','To judge companies','To do payroll'],'Look for “Instead”.'],['What was missing from a receipt?',['The date','The price','The name'],'Third week.'],['What does he do now?',['Writes down questions','Works at home','Calls the manager nightly'],'Last sentence.']],
+[['When are salaries paid?',['On the 25th','On the 18th','On the 1st'],'Second sentence.'],['What must be sent by the 18th?',['All changes','Salaries','Tax returns'],'It is before payment.'],['What should not be emailed?',['Salary details','Invoices','Greetings'],'Think privacy.']]];
+const C=[['You are an intern. You see that the same invoice was paid twice.',[['Tell your supervisor with the evidence',1,2,'The supervisor checks both payments.'],['Say nothing',2,0,'The money is not recovered and the records stay wrong.']]],['The supplier must now be contacted.',[['Ask politely for a refund or credit and document it',3,2,'The supplier agrees.'],['Cancel the next payment without telling anyone',3,0,'The supplier is confused and the accounts do not match.']]],['How will you stop it happening again?',[['Block duplicate invoice numbers and review payments',3,1,'The control catches the next duplicate.'],['Just be more careful',3,0,'The same risk remains.']]]];
+let lv=0,queue,first,done=[],score={},step,pts,streak;
+const el=(h)=>box.innerHTML=h;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;box.append(b)}
+L.forEach(([n,c],i)=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;b.onclick=()=>start(i);document.getElementById('map').append(b)});
+function start(i){speechSynthesis?.cancel();lv=i;box.style.setProperty('--c',L[i][1]);if(i<3){queue=[...Q[i]];first=0;streak=0;tried=new Set();ask()}else if(i==3){step=0;pts=0;story('')}else speak()}
+let tried;
+function ask(){if(!queue.length){score[lv]=first+'/'+Q[lv].length+' first time';return finish()}
+const [t,o,h]=queue[0],done=Q[lv].length-queue.length;
+el('<div id=bar><i style="width:'+100*done/Q[lv].length+'%"></i></div>'+(lv==1?read:'')+'<h2>'+t+'</h2>');
+if(lv==2){btn('Play recording',()=>{const u=new SpeechSynthesisUtterance(audio);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)});box.insertAdjacentHTML('beforeend','<details><summary>No sound? Read the script</summary><p>'+audio+'</p></details>')}
+const msg=document.createElement('p');
+[...o].sort(()=>Math.random()-.5).forEach(x=>btn(x,()=>{if(x===o[0]){if(!tried.has(t)){first++;streak++}queue.shift();msg.textContent='Correct!'+(streak>2?' '+streak+' in a row!':'');box.querySelectorAll('button').forEach(b=>b.disabled=true);btn('Continue',ask)}else{tried.add(t);streak=0;msg.textContent='Not yet. Hint: '+h+' This question will return.';queue.push(queue.shift());box.querySelectorAll('button').forEach(b=>b.disabled=true);btn('Continue',ask)}}));box.append(msg)}
+function story(note){if(step>=C.length){score[3]=pts+'/5';return finish(note+' Explain to a partner which decision mattered most, and why.')}
+const [s,ch]=C[step];el('<p>'+note+'</p><h2>'+s+'</h2>');ch.forEach(([t,n,p,r])=>btn(t,()=>{pts+=p;step=n;story(r)}))}
+function speak(){const T=['Describe the job of a bookkeeper.','Tell Bobur’s story in your own words.','Explain how to meet a deadline.','Compare an auditor and a tax consultant.'];let n=60,tm;
+el('<h2>'+T[Math.random()*T.length|0]+'</h2><p>Speak for one minute. Record yourself on a voice app if your teacher allows it.</p><p id=clock></p>');
+btn('Start 60 seconds',e=>{e.target.disabled=true;tm=setInterval(()=>{const c=document.getElementById('clock');if(!c)return clearInterval(tm);c.textContent=--n+' s';if(!n){clearInterval(tm);c.textContent='Time is up. Check yourself below.'}},1000)});
+['I answered the question.','I used three new terms.','I gave an example.','I used the Present Simple or a linking word.'].forEach(x=>box.insertAdjacentHTML('beforeend','<label><input type=checkbox> '+x+'</label>'));
+btn('Save my self-check',()=>{score[4]=box.querySelectorAll(':checked').length+'/4 self-check';finish()})}
+function finish(note=''){el('<h2>Level complete</h2><p>'+note+'</p>'+L.map(([n],i)=>'<p>'+(score[i]?'★ ':'☆ ')+n+': '+(score[i]||'not done')+'</p>').join(''));const n=L.findIndex((x,i)=>!score[i]);if(n>=0)btn('Next: '+L[n][0],()=>start(n));else box.insertAdjacentHTML('beforeend','<p><b>Quest complete!</b> Show this screen to your teacher.</p>')}
+start(0);
+</script>

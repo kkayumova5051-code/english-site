@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Unit 10 Tax System Quest</title>
+<style>:root{--bg:#effbff;--ink:#132238;--card:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b2d;--ink:#eaf3ff;--card:#1b2b45;color-scheme:dark}}:root[data-theme=dark]{--bg:#0f1b2d;--ink:#eaf3ff;--card:#1b2b45;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:14px}
+h1{text-align:center;color:#d0246f;font-size:clamp(34px,8vw,52px);margin:8px}#map{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button{font:700 17px system-ui;border:0;border-radius:14px;padding:11px 16px;background:var(--c);color:#fff;cursor:pointer}
+#box{--c:#6630d9;background:var(--card);border:5px solid var(--c);border-radius:26px;padding:18px;margin-top:14px}#box button{display:block;width:100%;margin:8px 0;text-align:left}
+#bar{height:14px;background:#8883;border-radius:9px;overflow:hidden}#bar i{display:block;height:100%;background:var(--c)}label{display:block;margin:8px 0}.text{background:var(--bg);border-radius:14px;padding:12px}</style>
+<a href="../../index.html#unit-10" style="display:inline-block;margin:10px 16px;padding:10px 0;font:600 16px system-ui,sans-serif;color:inherit">← Saytga qaytish</a>
+<main><h1>Unit 10 Tax System Quest</h1><div id=map></div><div id=box aria-live=polite></div></main>
+<script>
+const box=document.getElementById('box');
+const L=[['Vocabulary','#c2246a'],['Reading','#1763c6'],['Listening','#0a7a57'],['Case study','#a94d00'],['Speaking','#6630d9']];
+const read='<p class=text><b>Kamila’s first return.</b> Kamila planned to open a design studio. Before starting, she visited the tax office to ask about registration. An officer explained her rights and obligations for free. Kamila decided to submit her returns online. She also learned that new businesses like hers should keep every invoice.</p>';
+const audio='Kamila, remember three things. Register before you start selling. Keep your records from the first day. And submit your return on time to avoid paying a penalty.';
+const Q=[[
+['A tax with one rate for all is…',['proportional','progressive','regressive'],'Flat.'],['Legal tax reduction is…',['avoidance','evasion','a penalty'],'Uses the rules.'],['A tax on companies’ profit is…',['corporate income tax','excise tax','land tax'],'Companies.'],['A check at the business premises is a…',['field audit','desk audit','appeal'],'Inspectors visit.'],['The fair-share principle is…',['equity','economy','flexibility'],'Ability to pay.']],
+[['Why did Kamila visit the tax office?',['To ask about registration','To pay a penalty','To appeal'],'Second sentence.'],['How much did the explanation cost?',['Nothing','A small fee','A penalty'],'“for free”.'],['How will she submit returns?',['Online','By post','In person'],'Fourth sentence.'],['What should she keep?',['Every invoice','Only cash','Nothing'],'Last sentence.']],
+[['When should she register?',['Before selling','After a year','After a penalty'],'First advice.'],['When do records start?',['From the first day','From the next year','Only at audit'],'Second advice.'],['Why submit on time?',['To avoid a penalty','To get a loan','To raise prices'],'Last sentence.']]];
+const C=[['A client asks you to hide some cash sales.',[['Refuse and explain it is evasion',1,2,'The client listens.'],['Agree',2,0,'The sales are now missing from the records.']]],['The client wants to pay less tax legally.',[['Check which tax benefits apply',3,2,'You find a benefit for new equipment.'],['Invent expenses',3,0,'There are no documents.']]],['A desk audit finds a problem.',[['Correct the return and cooperate',3,1,'The matter is settled.'],['Ignore the letter',3,0,'Penalties and interest grow.']]]];
+let lv=0,queue,first,done=[],score={},step,pts,streak;
+const el=(h)=>box.innerHTML=h;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;box.append(b)}
+L.forEach(([n,c],i)=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;b.onclick=()=>start(i);document.getElementById('map').append(b)});
+function start(i){speechSynthesis?.cancel();lv=i;box.style.setProperty('--c',L[i][1]);if(i<3){queue=[...Q[i]];first=0;streak=0;tried=new Set();ask()}else if(i==3){step=0;pts=0;story('')}else speak()}
+let tried;
+function ask(){if(!queue.length){score[lv]=first+'/'+Q[lv].length+' first time';return finish()}
+const [t,o,h]=queue[0],done=Q[lv].length-queue.length;
+el('<div id=bar><i style="width:'+100*done/Q[lv].length+'%"></i></div>'+(lv==1?read:'')+'<h2>'+t+'</h2>');
+if(lv==2){btn('Play recording',()=>{const u=new SpeechSynthesisUtterance(audio);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)});box.insertAdjacentHTML('beforeend','<details><summary>No sound? Read the script</summary><p>'+audio+'</p></details>')}
+const msg=document.createElement('p');
+[...o].sort(()=>Math.random()-.5).forEach(x=>btn(x,()=>{if(x===o[0]){if(!tried.has(t)){first++;streak++}queue.shift();msg.textContent='Correct!'+(streak>2?' '+streak+' in a row!':'');box.querySelectorAll('button').forEach(b=>b.disabled=true);btn('Continue',ask)}else{tried.add(t);streak=0;msg.textContent='Not yet. Hint: '+h+' This question will return.';queue.push(queue.shift());box.querySelectorAll('button').forEach(b=>b.disabled=true);btn('Continue',ask)}}));box.append(msg)}
+function story(note){if(step>=C.length){score[3]=pts+'/5';return finish(note+' Explain to a partner which decision mattered most, and why.')}
+const [s,ch]=C[step];el('<p>'+note+'</p><h2>'+s+'</h2>');ch.forEach(([t,n,p,r])=>btn(t,()=>{pts+=p;step=n;story(r)}))}
+function speak(){const T=['Explain the canons of taxation.','Retell Kamila’s story.','Compare avoidance and evasion.','Say what the law requires taxpayers to do.'];let n=60,tm;
+el('<h2>'+T[Math.random()*T.length|0]+'</h2><p>Speak for one minute. Record yourself on a voice app if your teacher allows it.</p><p id=clock></p>');
+btn('Start 60 seconds',e=>{e.target.disabled=true;tm=setInterval(()=>{const c=document.getElementById('clock');if(!c)return clearInterval(tm);c.textContent=--n+' s';if(!n){clearInterval(tm);c.textContent='Time is up. Check yourself below.'}},1000)});
+['I answered the question.','I used three new terms.','I gave an example.','I used a gerund and an infinitive.'].forEach(x=>box.insertAdjacentHTML('beforeend','<label><input type=checkbox> '+x+'</label>'));
+btn('Save my self-check',()=>{score[4]=box.querySelectorAll(':checked').length+'/4 self-check';finish()})}
+function finish(note=''){el('<h2>Level complete</h2><p>'+note+'</p>'+L.map(([n],i)=>'<p>'+(score[i]?'★ ':'☆ ')+n+': '+(score[i]||'not done')+'</p>').join(''));const n=L.findIndex((x,i)=>!score[i]);if(n>=0)btn('Next: '+L[n][0],()=>start(n));else box.insertAdjacentHTML('beforeend','<p><b>Quest complete!</b> Show this screen to your teacher.</p>')}
+start(0);
+</script>

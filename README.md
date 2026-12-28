@@ -1,14 +1,17 @@
-# Ingliz tili darslari
+# Buxgalteriya va soliq uchun ingliz tili
 
-Talabalar uchun ingliz tili sayti: oltita dars, lug‘at, kartochkalar va yakuniy test. Daraja hozircha A2 deb olingan.
+Talabalar uchun kurs sayti: 14 ta unit, atamalar lug‘ati (o‘zbekcha va ruscha), matnlar, mashqlar, testlar va o‘yinlar.
 
 Sayt manzili (GitHub Pages yoqilgandan keyin): https://kkayumova5051-code.github.io/english-site/
 
 ## Fayllar
 
 - `index.html`: bosh sahifa
-- `lessons.js`: darslar, so‘zlar va mashqlar matni. Mazmunni o‘zgartirish uchun shu faylni tahrirlang.
-- `app.js`: mashqlarni tekshirish, lug‘at va test ishlashi
+- `units.js`: 14 ta unitning atamalari, matnlari va mashqlari. Mazmunni o‘zgartirish uchun shu faylni tahrirlang.
+- `mashqlar/`: har bir unitning taqdimoti, questi, jamoaviy o‘yini va yakuniy darsi
+- `rasmlar/`: unit rasmlari
+- `app.js`: sahifalar, mashqlarni tekshirish va natijalar
+- `games.js`: o‘yinlar va gap tuzgich
 - `style.css`: ranglar va ko‘rinish
 - `.nojekyll`: GitHub Pages fayllarni o‘zgartirmasdan, borligicha chiqarishi uchun
 
@@ -16,4 +19,4 @@ Sayt manzili (GitHub Pages yoqilgandan keyin): https://kkayumova5051-code.github
 
 `index.html` faylini brauzerda oching. Hech narsa o‘rnatish shart emas.
 
-Talabaning natijalari faqat uning brauzerida saqlanadi, o‘qituvchiga yuborilmaydi.
+Talabaning natijalari faqat o‘z brauzerida saqlanadi, o‘qituvchiga yuborilmaydi.
