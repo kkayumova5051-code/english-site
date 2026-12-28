@@ -7,7 +7,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch 
 const canSpeak = 'speechSynthesis' in window;
 if (!canSpeak) document.body.classList.add('mute');
 
-const sayBtn = t => `<button type="button" class="say" data-say="${esc(t)}" aria-label="Tinglash: ${esc(t)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2zM13 6q3 4 0 8l1.500 1.300q4.500-5.300 0-10.600z"/></svg></button>`;
+const sayBtn = t => `<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2zM13 6q3 4 0 8l1.500 1.300q4.500-5.300 0-10.600z"/></svg></button>`;
 function speak(t) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices();
@@ -28,75 +28,75 @@ function exercise(k) {
   const p = part(k), A = S.ans[k] || {}, done = S.checked[k];
   const html = p.html.replace(/\{\{(\d+)\}\}/g, (_, i) => {
     const f = p.f[i], v = A[i] || '', ok = right(f, v), off = done ? 'disabled' : '', cls = done ? (ok ? 'good' : 'bad') : '';
-    const box = f.o ? `<select data-i="${i}" class="${cls}" aria-label="Javob ${+i + 1}" ${off}><option value="">Tanlang</option>${f.o.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
-      : `<input type="text" data-i="${i}" class="${cls}" value="${esc(v)}" size="${Math.max(8, f.a.length + 2)}" aria-label="Javob ${+i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${off}>`;
-    return box + (done ? ok ? ' <b class="yes">to‘g‘ri</b>' : ` <b class="not">${esc(f.a)}</b>` : '');
+    const box = f.o ? `<select data-i="${i}" class="${cls}" aria-label="Answer ${+i + 1}" ${off}><option value="">Choose</option>${f.o.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : `<input type="text" data-i="${i}" class="${cls}" value="${esc(v)}" size="${Math.max(8, f.a.length + 2)}" aria-label="Answer ${+i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${off}>`;
+    return box + (done ? ok ? ' <b class="yes">correct</b>' : ` <b class="not">${esc(f.a)}</b>` : '');
   });
   const n = p.f.filter((f, i) => right(f, A[i])).length;
-  return html + (done ? `<div class="row end-row" role="status" tabindex="-1"><b class="big">${n} / ${p.f.length}</b><button type="button" class="btn alt" data-again>Qayta ishlash</button></div>`
-    : '<div class="row end-row"><button type="button" class="btn" data-check>Tekshirish</button><span class="warn" role="status"></span></div>');
+  return html + (done ? `<div class="row end-row" role="status" tabindex="-1"><b class="big">${n} / ${p.f.length}</b><button type="button" class="btn alt" data-again>Try again</button></div>`
+    : '<div class="row end-row"><button type="button" class="btn" data-check>Check</button><span class="warn" role="status"></span></div>');
 }
 
 // Sahifalar
-const page = (crumb, title, lead, body) => `<section class="band fill" style="min-height:70vh"><div class="in"><p class="crumb"><a href="#bosh">Bosh sahifa</a> › ${crumb}</p><h1 tabindex="-1">${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${body}</div></section>`;
+const page = (crumb, title, lead, body) => `<section class="band fill" style="min-height:70vh"><div class="in"><p class="crumb"><a href="#bosh">Home</a> › ${crumb}</p><h1 tabindex="-1">${title}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${body}</div></section>`;
 const icon = d => `<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></span>`;
 const file = (u, name) => `mashqlar/unit-${String(u.id).padStart(2, '0')}/${name}.html`;
-const ACTIVITY = [['taqdimot', 'c2', 'Taqdimot', 'Darsning slaydlari, rasmlari va suhbat mashqlari.', 'M3 5h18v11H3zM12 16v4M8 20h8'], ['quest', 'c5', 'Quest', 'Uyda mustaqil ishlash uchun: maslahatlar va ikkinchi imkoniyat bilan.', 'M5 21V4h13l-3 4 3 4H5'], ['jamoa', 'c3', 'Team Challenge', 'Sinfda 2–4 jamoa uchun bellashuv, ball jadvali bilan.', 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20q0-6 5-6t5 6M14 14q6-1 7 6'], ['finale', 'c4', 'The Great Finale', 'Butun guruh birga o‘ynaydigan yakuniy dars.', 'M7 4h10v5q0 5-5 5t-5-5zM12 14v5M8 20h8M7 6H4q0 5 4 5M17 6h3q0 5-4 5']];
-const unitTile = u => `<a class="tile c${(u.id - 1) % 5 + 1}" href="#unit-${u.id}"><span class="ico">${u.id}</span><h3 lang="en">${esc(u.title)}</h3><p>${esc(u.uz)}</p><p>${u.terms.length} ta atama, ${totalOf(u)} ta savol</p><p class="end"><span>${started(u) ? `Natija: ${bestOf(u)} / ${totalOf(u)}` : 'Hali ishlanmagan'}</span><b>Ochish</b></p></a>`;
-const results = () => UNITS.map(u => `<div class="res"><a href="#unit-${u.id}">${u.id}. ${esc(u.title)}</a><div class="bar"><i style="width:${bestOf(u) / totalOf(u) * 100}%"></i></div><span>${started(u) ? bestOf(u) + ' / ' + totalOf(u) : '–'}</span></div>`).join('') + `<div class="res"><a href="#test">Atamalar testi</a><div class="bar"><i style="width:${(S.best.test || 0) * 5}%"></i></div><span>${S.best.test != null ? S.best.test + ' / 20' : '–'}</span></div>`;
-const termRow = t => `<li><div><b lang="en">${esc(t[0])}</b><em lang="en">${esc(t[1])}</em><em>${esc(t[2])}</em><em lang="ru">${esc(t[3])}</em></div>${sayBtn(t[0])}</li>`;
+const ACTIVITY = [['taqdimot', 'c2', 'Presentation', 'Lesson slides, pictures and speaking tasks.', 'M3 5h18v11H3zM12 16v4M8 20h8'], ['quest', 'c5', 'Quest', 'For independent work at home, with hints and a second chance.', 'M5 21V4h13l-3 4 3 4H5'], ['jamoa', 'c3', 'Team Challenge', 'A classroom contest for 2–4 teams, with a scoreboard.', 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20q0-6 5-6t5 6M14 14q6-1 7 6'], ['finale', 'c4', 'The Great Finale', 'A final lesson that the whole group plays together.', 'M7 4h10v5q0 5-5 5t-5-5zM12 14v5M8 20h8M7 6H4q0 5 4 5M17 6h3q0 5-4 5']];
+const unitTile = u => `<a class="tile c${(u.id - 1) % 5 + 1}" href="#unit-${u.id}"><span class="ico">${u.id}</span><h3>${esc(u.title)}</h3><p>${esc(u.grammar)}</p><p>${u.terms.length} terms, ${totalOf(u)} questions</p><p class="end"><span>${started(u) ? `Score: ${bestOf(u)} / ${totalOf(u)}` : 'Not started'}</span><b>Open</b></p></a>`;
+const results = () => UNITS.map(u => `<div class="res"><a href="#unit-${u.id}">${u.id}. ${esc(u.title)}</a><div class="bar"><i style="width:${bestOf(u) / totalOf(u) * 100}%"></i></div><span>${started(u) ? bestOf(u) + ' / ' + totalOf(u) : '–'}</span></div>`).join('') + `<div class="res"><a href="#test">Terms test</a><div class="bar"><i style="width:${(S.best.test || 0) * 5}%"></i></div><span>${S.best.test != null ? S.best.test + ' / 20' : '–'}</span></div>`;
+const termRow = t => `<li><div><b lang="en">${esc(t[0])}</b><em lang="en">${esc(t[1])}</em><em lang="uz">${esc(t[2])}</em><em lang="ru">${esc(t[3])}</em></div>${sayBtn(t[0])}</li>`;
 const seen = new Set(), allTerms = UNITS.flatMap(u => u.terms).filter(t => { const k = norm(t[0]); return !seen.has(k) && seen.add(k) });
 
-const TABS = [['umumiy', 'Umumiy'], ['sozlar', 'So‘zlar'], ['oqish', 'O‘qish'], ['grammatika', 'Grammatika va yozuv'], ['gapirish', 'Gapirish']];
+const TABS = [['umumiy', 'Overview'], ['sozlar', 'Vocabulary'], ['oqish', 'Reading'], ['grammatika', 'Grammar and writing'], ['gapirish', 'Speaking']];
 const GROUP = { sozlar: 'soz', oqish: 'oqish', grammatika: 'gram', gapirish: 'gap', umumiy: 'yakun' };
-const drill = '<div class="row" style="margin:14px 0"><button type="button" class="btn alt" data-timer>60 soniyani boshlash</button><b role="timer"></b></div>';
+const drill = '<div class="row" style="margin:14px 0"><button type="button" class="btn alt" data-timer>Start 60 seconds</button><b role="timer"></b></div>';
 function unitHTML(u, tab) {
   const box = (p, i) => `<section class="box part" ${p.f ? `data-ex="${u.id}-${i}"` : ''} lang="en"><h2>${esc(p.h)}</h2><div class="body">${p.f ? exercise(`${u.id}-${i}`) : (p.h.startsWith('Speaking drill') ? drill : '') + p.html}</div></section>`;
   const parts = u.parts.map((p, i) => p.g === GROUP[tab] ? box(p, i) : '').join('');
   const main = tab === 'umumiy' ? `<section class="box" lang="en"><h2>Warm-up</h2><p style="margin-top:12px">${esc(u.warm)}</p></section><div class="cards pairs2">${ACTIVITY.map(([f, c, t, d, i]) => `<a class="tile ${c}" href="${file(u, f)}">${icon(i)}<h3>${t}</h3><p>${d}</p></a>`).join('')}</div>${parts}`
-    : tab === 'sozlar' ? `<section class="box"><h2>Atamalar</h2><ul class="words-list">${u.terms.map(termRow).join('')}</ul><div class="row" style="margin-top:18px"><button type="button" class="btn alt" data-play="${u.id}">Shu atamalar bilan o‘ynash</button></div></section>${parts}` : parts;
+    : tab === 'sozlar' ? `<section class="box"><h2>Key terms</h2><ul class="words-list">${u.terms.map(termRow).join('')}</ul><div class="row" style="margin-top:18px"><button type="button" class="btn alt" data-play="${u.id}">Play with these terms</button></div></section>${parts}` : parts;
   const next = TABS[TABS.findIndex(t => t[0] === tab) + 1];
-  return page(`<a href="#unitlar">Unitlar</a> › Unit ${u.id}`, `<span lang="en">Unit ${u.id}. ${esc(u.title)}</span>`, `${esc(u.uz)}. Grammatika: <span lang="en">${esc(u.grammar)}</span>`, `<nav class="tabs" aria-label="Unit bo‘limlari">${TABS.map(([k, t]) => `<a href="#unit-${u.id}/${k}" ${k === tab ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-  <div class="lay"><div>${main}<div class="row" style="margin-top:22px">${next ? `<a class="btn" href="#unit-${u.id}/${next[0]}">Keyingi: ${next[1]}</a>` : u.id < UNITS.length ? `<a class="btn" href="#unit-${u.id + 1}">Keyingi: Unit ${u.id + 1}</a>` : '<a class="btn" href="#test">Atamalar testi</a>'}</div></div>
-  <aside class="side"><nav class="box" aria-label="Unitlar"><h3>Unitlar</h3>${UNITS.map(x => `<a href="#unit-${x.id}" lang="en" ${x === u ? 'aria-current="page"' : ''}><b>${x.id}</b>${esc(x.title)}</a>`).join('')}</nav></aside></div>`);
+  return page(`<a href="#unitlar">Units</a> › Unit ${u.id}`, `<span lang="en">Unit ${u.id}. ${esc(u.title)}</span>`, `Grammar: ${esc(u.grammar)}`, `<nav class="tabs" aria-label="Unit sections">${TABS.map(([k, t]) => `<a href="#unit-${u.id}/${k}" ${k === tab ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+  <div class="lay"><div>${main}<div class="row" style="margin-top:22px">${next ? `<a class="btn" href="#unit-${u.id}/${next[0]}">Next: ${next[1]}</a>` : u.id < UNITS.length ? `<a class="btn" href="#unit-${u.id + 1}">Next: Unit ${u.id + 1}</a>` : '<a class="btn" href="#test">Terms test</a>'}</div></div>
+  <aside class="side"><nav class="box" aria-label="Units"><h3>Units</h3>${UNITS.map(x => `<a href="#unit-${x.id}" lang="en" ${x === u ? 'aria-current="page"' : ''}><b>${x.id}</b>${esc(x.title)}</a>`).join('')}</nav></aside></div>`);
 }
-const catalog = () => page('Unitlar', `${UNITS.length} ta unit`, 'Har bir unitda atamalar, matnlar, grammatika, suhbat mashqlari va o‘yinlar bor.', `<div class="cards three">${UNITS.map(unitTile).join('')}</div>`);
-const about = () => page('Fan haqida', 'Kurs nimani o‘rgatadi?', 'Buxgalteriya va soliq sohasidagi ingliz tili: kasbiy atamalar, matnlarni tushunish, grammatika, yozma ish va amaliy vaziyatlarni muhokama qilish.', `<div class="box" style="margin-top:26px"><h2>Kurs xaritasi</h2><table class="stack"><thead><tr><th>Unit</th><th>Mavzu</th><th>Grammatika</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row"><a href="#unit-${u.id}" lang="en">${u.id}. ${esc(u.title)}</a></th><td>${esc(u.uz)}</td><td lang="en">${esc(u.grammar)}</td></tr>`).join('')}</tbody></table></div>`);
-const materials = () => page('Materiallar', 'O‘quv materiallari', 'Taqdimotlar, matnlar va lug‘at unitlar bo‘yicha tartiblangan.', `<div class="cards three"><a class="tile c1" href="#lugat">${icon('M4 5q4-2 8 1 4-3 8-1v13q-4-2-8 1-4-3-8-1zM12 6v13')}<h3>Lug‘at</h3><p>${allTerms.length} ta atama: izohi, o‘zbekcha va ruscha tarjimasi bilan.</p></a><a class="tile c5" href="#gap">${icon('M4 7h10M4 12h16M4 17h7')}<h3>Gap tuzgich</h3><p>Besh zamonni bitta gapda solishtiring.</p></a><a class="tile c4" href="#oyinlar">${icon('M8 8h8q5 0 5 9-3 2-5-2H8q-2 4-5 2 0-9 5-9zM8 10v4M6 12h4M16 12h.1')}<h3>O‘yinlar</h3><p>Har bir unit uchun quest, jamoaviy o‘yin va yakuniy dars.</p></a></div>
-  <div class="box" style="margin-top:20px"><h2>Unitlar bo‘yicha</h2><table class="stack"><thead><tr><th>Unit</th><th>Taqdimot</th><th>Atamalar</th><th>Matnlar</th><th>Grammatika</th><th>Gapirish</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row" lang="en">${u.id}. ${esc(u.title)}</th><td><a href="${file(u, 'taqdimot')}">Slaydlar</a></td><td><a href="#unit-${u.id}/sozlar">${u.terms.length} ta atama</a></td><td><a href="#unit-${u.id}/oqish">Matnlar</a></td><td><a href="#unit-${u.id}/grammatika">Grammatika</a></td><td><a href="#unit-${u.id}/gapirish">Vaziyatlar</a></td></tr>`).join('')}</tbody></table></div>`);
-const unitSelect = id => `<select id="${id}" aria-label="Unit"><option value="all">Barcha unitlar</option>${UNITS.map(u => `<option value="${u.id}" ${S.unit == u.id ? 'selected' : ''}>Unit ${u.id}. ${esc(u.title)}</option>`).join('')}</select>`;
-const tests = () => page('Testlar', 'Testlar', 'Atamalar testini ishlang yoki unit mashqlarini tekshiring.', `<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:24px"><div class="tile c4"><h2>Atamalar testi</h2><p>Izohiga qarab atamani toping: 20 ta savol, har safar yangi tanlov.</p><div class="row">${unitSelect('testUnit')}<a class="btn" href="#test">Boshlash</a></div></div>
-  <div class="tile c1"><h2>Unit mashqlari</h2><p>Matn, atama va grammatika bo‘yicha o‘zini tekshiradigan mashqlar.</p><div class="row"><select id="pickTest" aria-label="Unit">${UNITS.map(u => `<option value="${u.id}">Unit ${u.id}. ${esc(u.title)}</option>`).join('')}</select><button type="button" class="btn" id="openTest">Boshlash</button></div></div></div><div class="box" style="margin-top:20px"><h2 style="margin-bottom:14px">Natijalaringiz</h2>${results()}</div>`);
+const catalog = () => page('Units', `${UNITS.length} units`, 'Each unit has key terms, readings, grammar, speaking tasks and games.', `<div class="cards three">${UNITS.map(unitTile).join('')}</div>`);
+const about = () => page('About', 'What does the course cover?', 'English for accounting and taxation: professional terms, reading, grammar, writing and discussing real-life situations.', `<div class="box" style="margin-top:26px"><h2>Course map</h2><table class="stack"><thead><tr><th>Unit</th><th>Grammar</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row"><a href="#unit-${u.id}" lang="en">${u.id}. ${esc(u.title)}</a></th><td lang="en">${esc(u.grammar)}</td></tr>`).join('')}</tbody></table></div>`);
+const materials = () => page('Materials', 'Learning materials', 'Presentations, readings and terms, arranged by unit.', `<div class="cards three"><a class="tile c1" href="#lugat">${icon('M4 5q4-2 8 1 4-3 8-1v13q-4-2-8 1-4-3-8-1zM12 6v13')}<h3>Glossary</h3><p>${allTerms.length} terms with definitions and Uzbek and Russian translations.</p></a><a class="tile c5" href="#gap">${icon('M4 7h10M4 12h16M4 17h7')}<h3>Sentence builder</h3><p>Compare five tenses in one sentence.</p></a><a class="tile c4" href="#oyinlar">${icon('M8 8h8q5 0 5 9-3 2-5-2H8q-2 4-5 2 0-9 5-9zM8 10v4M6 12h4M16 12h.1')}<h3>Games</h3><p>A quest, a team game and a finale for every unit.</p></a></div>
+  <div class="box" style="margin-top:20px"><h2>By unit</h2><table class="stack"><thead><tr><th>Unit</th><th>Presentation</th><th>Terms</th><th>Reading</th><th>Grammar</th><th>Speaking</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row" lang="en">${u.id}. ${esc(u.title)}</th><td><a href="${file(u, 'taqdimot')}">Slides</a></td><td><a href="#unit-${u.id}/sozlar">${u.terms.length} terms</a></td><td><a href="#unit-${u.id}/oqish">Texts</a></td><td><a href="#unit-${u.id}/grammatika">Grammar</a></td><td><a href="#unit-${u.id}/gapirish">Situations</a></td></tr>`).join('')}</tbody></table></div>`);
+const unitSelect = id => `<select id="${id}" aria-label="Unit"><option value="all">All units</option>${UNITS.map(u => `<option value="${u.id}" ${S.unit == u.id ? 'selected' : ''}>Unit ${u.id}. ${esc(u.title)}</option>`).join('')}</select>`;
+const tests = () => page('Tests', 'Tests', 'Take the terms test or do the unit exercises.', `<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:24px"><div class="tile c4"><h2>Terms test</h2><p>Find the term that matches the definition: 20 questions, a new set each time.</p><div class="row">${unitSelect('testUnit')}<a class="btn" href="#test">Start</a></div></div>
+  <div class="tile c1"><h2>Unit exercises</h2><p>Self-checking exercises on readings, terms and grammar.</p><div class="row"><select id="pickTest" aria-label="Unit">${UNITS.map(u => `<option value="${u.id}">Unit ${u.id}. ${esc(u.title)}</option>`).join('')}</select><button type="button" class="btn" id="openTest">Start</button></div></div></div><div class="box" style="margin-top:20px"><h2 style="margin-bottom:14px">Your results</h2>${results()}</div>`);
 
-// Atamalar testi
+// Terms test
 let T = null;
 function newTest() {
   const src = shuffle(pool()).slice(0, 20);
-  T = { n: S.unit === 'all' ? 'Barcha unitlar' : 'Unit ' + S.unit, i: 0, ok: 0, miss: [], q: src.map(t => ({ t, o: shuffle([t[0], ...shuffle([...new Set(pool().map(x => x[0]))].filter(x => norm(x) !== norm(t[0]))).slice(0, 3)]) })) };
+  T = { n: S.unit === 'all' ? 'All units' : 'Unit ' + S.unit, i: 0, ok: 0, miss: [], q: src.map(t => ({ t, o: shuffle([t[0], ...shuffle([...new Set(pool().map(x => x[0]))].filter(x => norm(x) !== norm(t[0]))).slice(0, 3)]) })) };
 }
 function testBody() {
-  if (T.i >= T.q.length) return `<div role="status" tabindex="-1" id="over"><p class="big">${T.ok} / ${T.q.length}</p><p>${T.miss.length ? 'Takrorlash kerak bo‘lgan atamalar:' : 'Hamma javob to‘g‘ri!'}</p></div><ul class="words-list">${T.miss.map(termRow).join('')}</ul><div class="row" style="margin-top:20px"><button type="button" class="btn" id="newTest">Yangi test</button><a class="btn alt" href="#testlar">Testlarga qaytish</a></div>`;
+  if (T.i >= T.q.length) return `<div role="status" tabindex="-1" id="over"><p class="big">${T.ok} / ${T.q.length}</p><p>${T.miss.length ? 'Terms to review:' : 'All answers are correct!'}</p></div><ul class="words-list">${T.miss.map(termRow).join('')}</ul><div class="row" style="margin-top:20px"><button type="button" class="btn" id="newTest">New test</button><a class="btn alt" href="#testlar">Back to tests</a></div>`;
   const q = T.q[T.i];
   return `<p>${T.i + 1} / ${T.q.length}</p><p class="ask" lang="en">${esc(q.t[1])}</p><div class="opts" lang="en">${q.o.map(o => `<button type="button" class="tok" data-term="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="fb" role="status"></p>`;
 }
-const testHTML = () => { newTest(); return page('<a href="#testlar">Testlar</a> › Atamalar testi', 'Atamalar testi', `${T.n}. Izohga mos atamani tanlang.`, `<div class="box" style="margin-top:26px" id="quiz">${testBody()}</div>`) };
+const testHTML = () => { newTest(); return page('<a href="#testlar">Tests</a> › Terms test', 'Terms test', `${T.n}. Choose the term that matches the definition.`, `<div class="box" style="margin-top:26px" id="quiz">${testBody()}</div>`) };
 
 const pool = () => S.unit === 'all' ? allTerms : UNITS[S.unit - 1].terms;
 function dictBody() {
   if (S.cards) {
     const P = pool(), n = S.card % P.length, w = P[n];
-    return `<button type="button" class="card ${S.back ? 'back' : ''}" id="flip"><span>${esc(S.back ? w[2] : w[0])}</span><small>${S.back ? esc(w[3]) + '<br>' + esc(w[1]) : 'Tarjimasini ko‘rish uchun bosing'}</small></button><div class="row"><button type="button" class="btn alt" id="prev">Oldingi</button><button type="button" class="btn" id="next">Keyingi</button>${sayBtn(w[0])}<span>${n + 1} / ${P.length}</span></div>`;
+    return `<button type="button" class="card ${S.back ? 'back' : ''}" id="flip"><span lang="${S.back ? 'uz' : 'en'}">${esc(S.back ? w[2] : w[0])}</span><small>${S.back ? `<span lang="ru">${esc(w[3])}</span><br>` + esc(w[1]) : 'Click to see the translation'}</small></button><div class="row"><button type="button" class="btn alt" id="prev">Previous</button><button type="button" class="btn" id="next">Next</button>${sayBtn(w[0])}<span>${n + 1} / ${P.length}</span></div>`;
   }
   const q = norm(S.q), P = pool().filter(w => !q || norm(w.join(' ')).includes(q));
-  return P.length ? `<ul class="words-list">${P.map(termRow).join('')}</ul>` : '<p>Bunday atama topilmadi. Boshqacha yozib ko‘ring yoki barcha unitlarni tanlang.</p>';
+  return P.length ? `<ul class="words-list">${P.map(termRow).join('')}</ul>` : '<p>No terms found. Try another spelling or choose all units.</p>';
 }
-const dictHTML = () => page('<a href="#materiallar">Materiallar</a> › Lug‘at', 'Lug‘at', 'Inglizcha, o‘zbekcha yoki ruscha yozib qidiring.', `<div class="row tools"><input type="search" id="find" value="${esc(S.q)}" placeholder="Atama qidirish" aria-label="Atama qidirish" ${S.cards ? 'hidden' : ''}>${unitSelect('unit')}<button type="button" class="btn alt" id="mode">${S.cards ? 'Ro‘yxatni ko‘rish' : 'Kartochkalar bilan yodlash'}</button></div><div class="box" style="margin-top:20px" id="dict">${dictBody()}</div>`);
+const dictHTML = () => page('<a href="#materiallar">Materials</a> › Glossary', 'Glossary', 'Search in English, Uzbek or Russian.', `<div class="row tools"><input type="search" id="find" value="${esc(S.q)}" placeholder="Search terms" aria-label="Search terms" ${S.cards ? 'hidden' : ''}>${unitSelect('unit')}<button type="button" class="btn alt" id="mode">${S.cards ? 'Show list' : 'Study with flashcards'}</button></div><div class="box" style="margin-top:20px" id="dict">${dictBody()}</div>`);
 
 // O'yinlar
 let stopGame = null;
-const gamesHTML = () => page('O‘yinlar', 'O‘yinlar', 'Yakka o‘ynang yoki darsda guruh bilan bellashing.', `<div class="box" style="margin-top:26px"><h2>Unit o‘yinlari</h2><p style="margin-top:10px">Quest mustaqil ish uchun, Team Challenge va Finale esa sinfda katta ekranda o‘ynaladi.</p><table class="stack"><thead><tr><th>Unit</th><th>Mustaqil</th><th>Jamoaviy</th><th>Butun guruh</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row" lang="en">${u.id}. ${esc(u.title)}</th><td><a href="${file(u, 'quest')}">Quest</a></td><td><a href="${file(u, 'jamoa')}">Team Challenge</a></td><td><a href="${file(u, 'finale')}">Finale</a></td></tr>`).join('')}</tbody></table></div>
-  <h2 style="margin-top:34px">Tezkor atama o‘yinlari</h2><div class="row tools">${unitSelect('gameUnit')}</div><div class="cards three">${GAMES.map(g => `<a class="tile ${g.c}" href="#oyin-${g.id}"><h3>${g.title}</h3><p>${g.text}</p><p class="end"><span>${S.games[g.id] != null ? `Rekord: ${S.games[g.id]} ${g.unit}` : 'Hali o‘ynalmagan'}</span><b>O‘ynash</b></p></a>`).join('')}</div>`);
-const gameHTML = g => page('<a href="#oyinlar">O‘yinlar</a> › ' + g.title, g.title, `${g.text} Atamalar: ${S.unit === 'all' ? 'barcha unitlar' : 'Unit ' + S.unit}.`, '<div class="box" style="margin-top:26px" id="game"></div>');
+const gamesHTML = () => page('Games', 'Games', 'Play on your own or compete with your group in class.', `<div class="box" style="margin-top:26px"><h2>Unit games</h2><p style="margin-top:10px">The Quest is for independent work. Play Team Challenge and the Finale in class on a big screen.</p><table class="stack"><thead><tr><th>Unit</th><th>Independent</th><th>Team</th><th>Whole group</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row" lang="en">${u.id}. ${esc(u.title)}</th><td><a href="${file(u, 'quest')}">Quest</a></td><td><a href="${file(u, 'jamoa')}">Team Challenge</a></td><td><a href="${file(u, 'finale')}">Finale</a></td></tr>`).join('')}</tbody></table></div>
+  <h2 style="margin-top:34px">Quick term games</h2><div class="row tools">${unitSelect('gameUnit')}</div><div class="cards three">${GAMES.map(g => `<a class="tile ${g.c}" href="#oyin-${g.id}"><h3>${g.title}</h3><p>${g.text}</p><p class="end"><span>${S.games[g.id] != null ? `Best: ${S.games[g.id]} ${g.unit}` : 'Not played yet'}</span><b>Play</b></p></a>`).join('')}</div>`);
+const gameHTML = g => page('<a href="#oyinlar">Games</a> › ' + g.title, g.title, `${g.text} Terms: ${S.unit === 'all' ? 'all units' : 'Unit ' + S.unit}.`, '<div class="box" style="margin-top:26px" id="game"></div>');
 const gameWords = P => P.map(t => [t[0], t[2]]);
 function play(g) {
   stopGame?.();
@@ -105,7 +105,7 @@ function play(g) {
     const old = S.games[g.id], top = old == null || (g.low ? n < old : n > old);
     if (top) { S.games[g.id] = n; save() }
     el.onclick = null;
-    el.innerHTML = `<div role="status" tabindex="-1" id="over"><p class="big">${n} ${g.unit}</p><p>${note} ${top ? 'Bu sizning eng yaxshi natijangiz.' : `Rekordingiz: ${S.games[g.id]} ${g.unit}.`}</p></div><div class="row" style="margin-top:20px"><button type="button" class="btn" id="replay">Yana o‘ynash</button><a class="btn alt" href="#oyinlar">Boshqa o‘yin</a></div>`;
+    el.innerHTML = `<div role="status" tabindex="-1" id="over"><p class="big">${n} ${g.unit}</p><p>${note} ${top ? 'This is your best result.' : `Your best: ${S.games[g.id]} ${g.unit}.`}</p></div><div class="row" style="margin-top:20px"><button type="button" class="btn" id="replay">Play again</button><a class="btn alt" href="#oyinlar">Other games</a></div>`;
     $('#over').focus();
   }, esc);
 }
@@ -114,24 +114,24 @@ function play(g) {
 const G = { s: 2, v: 0, t: 0, f: 0 };
 const output = () => `<output><b lang="en">${sentence(G)}</b>${TENSES[G.t][2]}</output>`;
 const choice = (k, name, list) => `<div role="group" aria-label="${name}"><b>${name}</b><div class="opts">${list.map((x, i) => `<button type="button" class="tok" data-g="${k}" data-n="${i}" aria-pressed="${G[k] === i}">${x}</button>`).join('')}</div></div>`;
-const maker = () => `<div class="make">${output()}${choice('s', 'Ega', SUBJ)}${choice('v', 'Fe’l', VERBS.map(x => x[0]))}${choice('t', 'Zamon', TENSES.map(x => x[0]))}${choice('f', 'Gap turi', FORMS)}</div>`;
-const mini = () => `<div class="make">${output()}${choice('t', 'Zamon', TENSES.map(x => x[0]))}</div>`;
-const makerHTML = () => page('Gap tuzgich', 'Gap tuzgich', 'Ega, fe’l, zamon va gap turini tanlang.', `<div class="box" style="margin-top:26px" id="maker">${maker()}</div>`);
+const maker = () => `<div class="make">${output()}${choice('s', 'Subject', SUBJ)}${choice('v', 'Verb', VERBS.map(x => x[0]))}${choice('t', 'Tense', TENSES.map(x => x[0]))}${choice('f', 'Sentence type', FORMS)}</div>`;
+const mini = () => `<div class="make">${output()}${choice('t', 'Tense', TENSES.map(x => x[0]))}</div>`;
+const makerHTML = () => page('Sentence builder', 'Sentence builder', 'Choose a subject, verb, tense and sentence type.', `<div class="box" style="margin-top:26px" id="maker">${maker()}</div>`);
 
 // Natijalar
-const summary = () => ['Buxgalteriya va soliq uchun ingliz tili, natijalar:', ...UNITS.map(u => `Unit ${u.id}: ${started(u) ? bestOf(u) + ' / ' + totalOf(u) : 'ishlanmagan'}`), `Atamalar testi: ${S.best.test != null ? S.best.test + ' / 20' : 'ishlanmagan'}`].join('\n');
-const cabinet = () => page('Natijalarim', 'Natijalarim', `${UNITS.length} unitdan ${UNITS.filter(started).length} tasi boshlangan. Natijalar faqat shu qurilmadagi brauzerda saqlanadi.`, `<div class="lay"><div class="box"><h2 style="margin-bottom:14px">Unitlar va test</h2>${results()}<div class="row" style="margin-top:20px"><button type="button" class="btn" id="copy">Natijani nusxalash</button><span id="copied" role="status">Nusxani o‘qituvchingizga xabar qilib yuborishingiz mumkin.</span></div></div>
-  <div class="side"><div class="box"><h3>O‘yin rekordlari</h3>${GAMES.map(g => `<a href="#oyin-${g.id}">${g.title}: ${S.games[g.id] != null ? S.games[g.id] + ' ' + g.unit : 'hali yo‘q'}</a>`).join('')}</div><div class="box"><h3>Ma’lumotlar</h3><p style="margin-top:12px"><button type="button" class="btn alt" id="wipe">Hammasini o‘chirish</button></p></div></div></div>`);
+const summary = () => ['English for Accounting and Taxation, results:', ...UNITS.map(u => `Unit ${u.id}: ${started(u) ? bestOf(u) + ' / ' + totalOf(u) : 'not started'}`), `Terms test: ${S.best.test != null ? S.best.test + ' / 20' : 'not started'}`].join('\n');
+const cabinet = () => page('My results', 'My results', `Units started: ${UNITS.filter(started).length} of ${UNITS.length}. Your results are saved only in this browser on this device.`, `<div class="lay"><div class="box"><h2 style="margin-bottom:14px">Units and test</h2>${results()}<div class="row" style="margin-top:20px"><button type="button" class="btn" id="copy">Copy results</button><span id="copied" role="status">You can send the copy to your teacher in a message.</span></div></div>
+  <div class="side"><div class="box"><h3>Best game scores</h3>${GAMES.map(g => `<a href="#oyin-${g.id}">${g.title}: ${S.games[g.id] != null ? S.games[g.id] + ' ' + g.unit : 'none yet'}</a>`).join('')}</div><div class="box"><h3>Saved data</h3><p style="margin-top:12px"><button type="button" class="btn alt" id="wipe">Delete everything</button></p></div></div></div>`);
 
 function home() {
   const qs = UNITS.reduce((n, u) => n + totalOf(u), 0);
-  $('#nums').innerHTML = [[UNITS.length, 'unit'], [allTerms.length, 'atama'], [qs, 'savol'], [UNITS.length * 3 + GAMES.length, 'o‘yin']].map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('');
-  $('#parts').innerHTML = [['c1', '#unitlar', 'Unitlar', 'Atama, matn, grammatika, suhbat', 'M4 5q4-2 8 1 4-3 8-1v13q-4-2-8 1-4-3-8-1zM12 6v13'], ['c2', '#materiallar', 'Materiallar', 'Taqdimotlar va lug‘at', 'M5 4v16M10 4v16M15 4l4 16'], ['c3', '#testlar', 'Testlar', 'Bilimingizni tekshiring', 'M6 4h12v16H6zM9 12l2 2 4-5'], ['c4', '#oyinlar', 'O‘yinlar', 'Yakka va jamoa bilan', 'M8 8h8q5 0 5 9-3 2-5-2H8q-2 4-5 2 0-9 5-9zM8 10v4M6 12h4M16 12h.1'], ['c5', '#gap', 'Gap tuzgich', 'Zamonlarni solishtiring', 'M4 7h10M4 12h16M4 17h7']].map(([c, h, t, d, p]) => `<a class="tile ${c}" href="${h}">${icon(p)}<h3>${t}</h3><p>${d}</p></a>`).join('');
+  $('#nums').innerHTML = [[UNITS.length, 'units'], [allTerms.length, 'terms'], [qs, 'questions'], [UNITS.length * 3 + GAMES.length, 'games']].map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('');
+  $('#parts').innerHTML = [['c1', '#unitlar', 'Units', 'Terms, reading, grammar, speaking', 'M4 5q4-2 8 1 4-3 8-1v13q-4-2-8 1-4-3-8-1zM12 6v13'], ['c2', '#materiallar', 'Materials', 'Presentations and glossary', 'M5 4v16M10 4v16M15 4l4 16'], ['c3', '#testlar', 'Tests', 'Check your knowledge', 'M6 4h12v16H6zM9 12l2 2 4-5'], ['c4', '#oyinlar', 'Games', 'Solo and team games', 'M8 8h8q5 0 5 9-3 2-5-2H8q-2 4-5 2 0-9 5-9zM8 10v4M6 12h4M16 12h.1'], ['c5', '#gap', 'Sentence builder', 'Compare the tenses', 'M4 7h10M4 12h16M4 17h7']].map(([c, h, t, d, p]) => `<a class="tile ${c}" href="${h}">${icon(p)}<h3>${t}</h3><p>${d}</p></a>`).join('');
   $('#stops').innerHTML = UNITS.slice(0, 6).map(unitTile).join('');
   $('#mini').innerHTML = mini();
   const next = UNITS.find(u => !started(u));
   $('#go').href = next ? '#unit-' + next.id : '#test';
-  $('#go').textContent = next ? `Unit ${next.id}ni boshlash` : 'Atamalar testi';
+  $('#go').textContent = next ? `Start Unit ${next.id}` : 'Terms test';
 }
 const PAGES = { fan: about, unitlar: catalog, darslar: catalog, materiallar: materials, lugat: dictHTML, testlar: tests, test: testHTML, oyinlar: gamesHTML, gap: makerHTML, natijalar: cabinet };
 const SECTION = { lugat: 'materiallar', test: 'testlar', darslar: 'unitlar' };
@@ -163,22 +163,22 @@ document.addEventListener('click', e => {
   }
   else if (b.dataset.check != null) {
     const p = part(k), A = S.ans[k] || {}, left = p.f.filter((f, i) => !norm(A[i])).length;
-    if (left && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Baribir tekshirish'; ex.querySelector('.warn').textContent = `${left} ta joy bo‘sh qoldi.`; return }
+    if (left && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Check anyway'; ex.querySelector('.warn').textContent = `Empty answers: ${left}.`; return }
     S.checked[k] = true; S.best[k] = Math.max(S.best[k] || 0, p.f.filter((f, i) => right(f, A[i])).length); save();
     ex.querySelector('.body').innerHTML = exercise(k); ex.querySelector('.end-row').focus();
   }
   else if (b.dataset.again != null) { delete S.ans[k]; delete S.checked[k]; save(); ex.querySelector('.body').innerHTML = exercise(k); ex.scrollIntoView(); ex.querySelector('select, input').focus({ preventScroll: true }) }
   else if (b.dataset.timer != null) {
     clearInterval(timer); const end = Date.now() + 60000, out = b.nextElementSibling;
-    const tick = () => { const s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); out.textContent = s ? s + ' soniya' : 'Vaqt tugadi'; if (!s) clearInterval(timer) };
+    const tick = () => { const s = Math.max(0, Math.ceil((end - Date.now()) / 1000)); out.textContent = s ? s + ' s' : 'Time is up'; if (!s) clearInterval(timer) };
     timer = setInterval(tick, 250); tick();
   }
   else if (b.dataset.term) {
     const q = T.q[T.i], ok = b.dataset.term === q.t[0], box = $('#quiz');
     ok ? T.ok++ : T.miss.push(q.t);
     box.querySelectorAll('.tok').forEach(x => { x.disabled = true; if (x.dataset.term === q.t[0]) x.classList.add('good') }); if (!ok) b.classList.add('bad');
-    box.querySelector('.fb').innerHTML = `<b>${ok ? 'To‘g‘ri.' : 'To‘g‘ri javob: ' + esc(q.t[0]) + '.'}</b> ${esc(q.t[2])}`;
-    box.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:16px"><button type="button" class="btn" id="step">${T.i + 1 < T.q.length ? 'Keyingi savol' : 'Natijani ko‘rish'}</button></div>`); $('#step').focus();
+    box.querySelector('.fb').innerHTML = `<b>${ok ? 'Correct.' : 'Correct answer: ' + esc(q.t[0]) + '.'}</b> <span lang="uz">${esc(q.t[2])}</span>`;
+    box.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:16px"><button type="button" class="btn" id="step">${T.i + 1 < T.q.length ? 'Next question' : 'See result'}</button></div>`); $('#step').focus();
   }
   else if (b.id === 'step') {
     if (++T.i >= T.q.length && T.q.length === 20) { S.best.test = Math.max(S.best.test || 0, T.ok); save() }
@@ -188,9 +188,9 @@ document.addEventListener('click', e => {
   else if (b.dataset.play) { S.unit = b.dataset.play; save(); location.hash = 'oyinlar' }
   else if (b.id === 'replay') play(GAMES.find(x => 'oyin-' + x.id === location.hash.slice(1)));
   else if (b.id === 'openTest') location.hash = `unit-${$('#pickTest').value}/oqish`;
-  else if (b.id === 'copy') (navigator.clipboard ? navigator.clipboard.writeText(summary()) : Promise.reject()).then(() => $('#copied').textContent = 'Nusxalandi. Endi uni xabarga joylang.', () => { $('#copied').innerHTML = `<span style="white-space:pre-line">${esc(summary())}</span>` });
+  else if (b.id === 'copy') (navigator.clipboard ? navigator.clipboard.writeText(summary()) : Promise.reject()).then(() => $('#copied').textContent = 'Copied. Now paste it into a message.', () => { $('#copied').innerHTML = `<span style="white-space:pre-line">${esc(summary())}</span>` });
   else if (b.id === 'wipe') {
-    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Ha, natijalarni o‘chirish'; return }
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, delete my results'; return }
     S = blank(); save(); route();
   }
   else if (b.id === 'mode') { S.cards = !S.cards; S.card = 0; S.back = false; save(); $('#view').innerHTML = dictHTML(); $('#mode').focus() }
