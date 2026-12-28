@@ -64,6 +64,17 @@ const catalog = () => page('Units', `${UNITS.length} units`, 'Each unit has key 
 const about = () => page('About', 'What does the course cover?', 'English for accounting and taxation: professional terms, reading, grammar, writing and discussing real-life situations.', `<div class="box" style="margin-top:26px"><h2>Course map</h2><table class="stack"><thead><tr><th>Unit</th><th>Grammar</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row"><a href="#unit-${u.id}" lang="en">${u.id}. ${esc(u.title)}</a></th><td lang="en">${esc(u.grammar)}</td></tr>`).join('')}</tbody></table></div>`);
 const materials = () => page('Materials', 'Learning materials', 'Presentations, readings and terms, arranged by unit.', `<div class="cards three"><a class="tile c1" href="#lugat">${icon('M4 5q4-2 8 1 4-3 8-1v13q-4-2-8 1-4-3-8-1zM12 6v13')}<h3>Glossary</h3><p>${allTerms.length} terms with definitions and Uzbek and Russian translations.</p></a><a class="tile c5" href="#gap">${icon('M4 7h10M4 12h16M4 17h7')}<h3>Sentence builder</h3><p>Compare five tenses in one sentence.</p></a><a class="tile c4" href="#oyinlar">${icon('M8 8h8q5 0 5 9-3 2-5-2H8q-2 4-5 2 0-9 5-9zM8 10v4M6 12h4M16 12h.1')}<h3>Games</h3><p>A quest, a team game and a finale for every unit.</p></a></div>
   <div class="box" style="margin-top:20px"><h2>By unit</h2><table class="stack"><thead><tr><th>Unit</th><th>Presentation</th><th>Terms</th><th>Reading</th><th>Grammar</th><th>Speaking</th></tr></thead><tbody>${UNITS.map(u => `<tr><th scope="row" lang="en">${u.id}. ${esc(u.title)}</th><td><a href="${file(u, 'taqdimot')}">Slides</a></td><td><a href="#unit-${u.id}/sozlar">${u.terms.length} terms</a></td><td><a href="#unit-${u.id}/oqish">Texts</a></td><td><a href="#unit-${u.id}/grammatika">Grammar</a></td><td><a href="#unit-${u.id}/gapirish">Situations</a></td></tr>`).join('')}</tbody></table></div>`);
+
+// Keyslar: "gapirish" bo'limidagi "Case N: ..." bo'laklari. id: "unit-bo'lak".
+const CASES = UNITS.flatMap(u => u.parts.flatMap((p, i) => {
+  const m = p.h.match(/^Case (\d+): (.+)$/);
+  return m ? [{ id: `${u.id}-${i}`, u, n: m[1], title: m[2], text: p.html.match(/<p>(.*?)<\/p>/s)[1], html: p.html }] : [];
+}));
+const cases = () => page('Cases', 'Cases', `${CASES.length} real-life situations from accounting and taxation. Read the case, discuss the questions, then check the suggested answers.`, UNITS.map(u => `<h2 class="unit-h">Unit ${u.id}. ${esc(u.title)}</h2><div class="cards three">${CASES.filter(c => c.u === u).map(c => `<a class="tile c${(u.id - 1) % 5 + 1}" href="#keys-${c.id}"><h3>${esc(c.title)}</h3><p>${c.text}</p><p class="end"><span>Case ${c.n}</span><b>Open</b></p></a>`).join('')}</div>`).join(''));
+const caseHTML = c => {
+  const next = CASES[CASES.indexOf(c) + 1];
+  return page(`<a href="#keyslar">Cases</a> › Unit ${c.u.id}, case ${c.n}`, esc(c.title), `Unit ${c.u.id}. ${esc(c.u.title)}`, `<section class="box part" style="margin-top:26px"><div class="body">${c.html}</div></section><div class="row" style="margin-top:22px">${next ? `<a class="btn" href="#keys-${next.id}">Next case</a>` : ''}<a class="btn alt" href="#keyslar">All cases</a><a class="btn alt" href="#unit-${c.u.id}/sozlar">Unit ${c.u.id} vocabulary</a></div>`);
+};
 const unitSelect = id => `<select id="${id}" aria-label="Unit"><option value="all">All units</option>${UNITS.map(u => `<option value="${u.id}" ${S.unit == u.id ? 'selected' : ''}>Unit ${u.id}. ${esc(u.title)}</option>`).join('')}</select>`;
 const tests = () => page('Tests', 'Tests', 'Take the terms test or do the unit exercises.', `<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:24px"><div class="tile c4"><h2>Terms test</h2><p>Find the term that matches the definition: 20 questions, a new set each time.</p><div class="row">${unitSelect('testUnit')}<a class="btn" href="#test">Start</a></div></div>
   <div class="tile c1"><h2>Unit exercises</h2><p>Self-checking exercises on readings, terms and grammar.</p><div class="row"><select id="pickTest" aria-label="Unit">${UNITS.map(u => `<option value="${u.id}">Unit ${u.id}. ${esc(u.title)}</option>`).join('')}</select><button type="button" class="btn" id="openTest">Start</button></div></div></div><div class="box" style="margin-top:20px"><h2 style="margin-bottom:14px">Your results</h2>${results()}</div>`);
@@ -126,25 +137,25 @@ const cabinet = () => page('My results', 'My results', `Units started: ${UNITS.f
 function home() {
   const qs = UNITS.reduce((n, u) => n + totalOf(u), 0);
   $('#nums').innerHTML = [[UNITS.length, 'units'], [allTerms.length, 'terms'], [qs, 'questions'], [UNITS.length * 3 + GAMES.length, 'games']].map(([n, t]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('');
-  $('#parts').innerHTML = [['c1', '#unitlar', 'Units', 'Terms, reading, grammar, speaking', 'M4 5q4-2 8 1 4-3 8-1v13q-4-2-8 1-4-3-8-1zM12 6v13'], ['c2', '#materiallar', 'Materials', 'Presentations and glossary', 'M5 4v16M10 4v16M15 4l4 16'], ['c3', '#testlar', 'Tests', 'Check your knowledge', 'M6 4h12v16H6zM9 12l2 2 4-5'], ['c4', '#oyinlar', 'Games', 'Solo and team games', 'M8 8h8q5 0 5 9-3 2-5-2H8q-2 4-5 2 0-9 5-9zM8 10v4M6 12h4M16 12h.1'], ['c5', '#gap', 'Sentence builder', 'Compare the tenses', 'M4 7h10M4 12h16M4 17h7']].map(([c, h, t, d, p]) => `<a class="tile ${c}" href="${h}">${icon(p)}<h3>${t}</h3><p>${d}</p></a>`).join('');
+  $('#parts').innerHTML = [['c1', '#unitlar', 'Units', 'Terms, reading, grammar, speaking', 'M4 5q4-2 8 1 4-3 8-1v13q-4-2-8 1-4-3-8-1zM12 6v13'], ['c2', '#materiallar', 'Materials', 'Presentations and glossary', 'M5 4v16M10 4v16M15 4l4 16'], ['c6', '#keyslar', 'Cases', 'Discuss real-life situations', 'M8 7V4h8v3M3 7h18v13H3zM3 12h18M12 11v3'], ['c3', '#testlar', 'Tests', 'Check your knowledge', 'M6 4h12v16H6zM9 12l2 2 4-5'], ['c4', '#oyinlar', 'Games', 'Solo and team games', 'M8 8h8q5 0 5 9-3 2-5-2H8q-2 4-5 2 0-9 5-9zM8 10v4M6 12h4M16 12h.1'], ['c5', '#gap', 'Sentence builder', 'Compare the tenses', 'M4 7h10M4 12h16M4 17h7']].map(([c, h, t, d, p]) => `<a class="tile ${c}" href="${h}">${icon(p)}<h3>${t}</h3><p>${d}</p></a>`).join('');
   $('#stops').innerHTML = UNITS.slice(0, 6).map(unitTile).join('');
   $('#mini').innerHTML = mini();
   const next = UNITS.find(u => !started(u));
   $('#go').href = next ? '#unit-' + next.id : '#test';
   $('#go').textContent = next ? `Start Unit ${next.id}` : 'Terms test';
 }
-const PAGES = { fan: about, unitlar: catalog, darslar: catalog, materiallar: materials, lugat: dictHTML, testlar: tests, test: testHTML, oyinlar: gamesHTML, gap: makerHTML, natijalar: cabinet };
+const PAGES = { fan: about, unitlar: catalog, darslar: catalog, materiallar: materials, keyslar: cases, lugat: dictHTML, testlar: tests, test: testHTML, oyinlar: gamesHTML, gap: makerHTML, natijalar: cabinet };
 const SECTION = { lugat: 'materiallar', test: 'testlar', darslar: 'unitlar' };
 let timer = 0;
 function route(first) {
-  const h = location.hash.slice(1), m = h.match(/^unit-(\d+)(?:\/(\w+))?$/), u = m && UNITS[m[1] - 1], g = GAMES.find(x => 'oyin-' + x.id === h);
+  const h = location.hash.slice(1), m = h.match(/^unit-(\d+)(?:\/(\w+))?$/), u = m && UNITS[m[1] - 1], g = GAMES.find(x => 'oyin-' + x.id === h), c = CASES.find(x => 'keys-' + x.id === h);
   if (canSpeak) speechSynthesis.cancel();
   stopGame?.(); stopGame = null; clearInterval(timer);
-  const html = u ? unitHTML(u, GROUP[m[2]] ? m[2] : 'umumiy') : g ? gameHTML(g) : Object.hasOwn(PAGES, h) ? PAGES[h]() : '';
+  const html = u ? unitHTML(u, GROUP[m[2]] ? m[2] : 'umumiy') : g ? gameHTML(g) : c ? caseHTML(c) : Object.hasOwn(PAGES, h) ? PAGES[h]() : '';
   $('#home').hidden = !!html; $('#view').hidden = !html; $('#view').innerHTML = html;
   if (!html) home();
   if (g) play(g);
-  const on = u ? 'unitlar' : g ? 'oyinlar' : SECTION[h] || h;
+  const on = u ? 'unitlar' : g ? 'oyinlar' : c ? 'keyslar' : SECTION[h] || h;
   document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('#nav').classList.remove('open'); $('#menu').setAttribute('aria-expanded', 'false');
   if (first === true && !h) return;
