@@ -3,13 +3,21 @@
 <title>Ingliz tili darslari</title>
 <meta name="description" content="Talabalar uchun ingliz tili darslari: oltita dars, o‘zbekcha tushuntirilgan grammatika, lug‘at, mashqlar va yakuniy test.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600&family=Hammersmith+One&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
-<header><div class="in"><a class="logo" href="#bosh">Ingliz tili</a><nav aria-label="Asosiy"><a href="#darslar">Darslar</a><a href="#lugat">Lug‘at</a><a href="#test">Yakuniy test</a></nav></div></header>
-<main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
+<link rel="stylesheet" href="style.css?v=2"></head><body>
+<a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
+<header><div class="in">
+<a class="logo" href="#bosh"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--deep)"/><path d="M8 13q6-3 12 1 6-4 12-1v15q-6-3-12 1-6-4-12-1z" fill="#fff"/><path d="M20 14v15" stroke="var(--deep)" stroke-width="2"/></svg><span><b>Ingliz tili</b><small>Darslar va mashqlar</small></span></a>
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menyu</button>
+<nav id="nav" aria-label="Asosiy"><a href="#fan">Fan haqida</a><a href="#darslar">Mavzular</a><a href="#materiallar">Materiallar</a><a href="#testlar">Testlar</a><a href="#oyinlar">O‘yinlar</a><a href="#gap">Gap tuzgich</a><a class="btn" href="#natijalar">Natijalarim</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
 <div id="home">
-<section class="hero"><div class="words"><div class="in"><h1 tabindex="-1">Ingliz tili darslari</h1><p>Oltita dars: suhbat va matnlar, o‘zbekcha tushuntirilgan grammatika, yangi so‘zlar va javobi darhol tekshiriladigan mashqlar.</p><div class="row"><a class="btn" id="go" href="#dars-1">1-darsni boshlash</a><a class="btn alt" href="#lugat">So‘zlarni takrorlash</a></div></div></div>
-<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Samarqand gumbazlari oldidan o‘tayotgan qizil ikki qavatli avtobus">
+<section class="hero"><div class="in two">
+<div><h1 tabindex="-1">Ingliz tili: so‘zdan suhbatgacha</h1><p>Suhbatlar, o‘zbekcha tushuntirilgan grammatika, testlar va o‘yinlar. Har bir javob darhol tekshiriladi va qaysi darsni takrorlash kerakligi ko‘rinadi.</p>
+<div class="row"><a class="btn" id="go" href="#dars-1">1-darsni boshlash</a><a class="btn alt" href="#darslar">Mavzularni ko‘rish</a><a class="btn alt" href="#test">Testni ishlash</a></div>
+<dl class="nums" id="nums"></dl></div>
+<div class="pic"><svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Samarqand gumbazlari oldidan o‘tayotgan qizil ikki qavatli avtobus">
 <defs><pattern id="tl" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 2 22 12 12 22 2 12Z" fill="var(--dome)"/><path d="M12 8 16 12 12 16 8 12Z" fill="var(--sand)"/></pattern>
 <g id="min"><path d="M-17 400 L-12 92 H12 L17 400Z" fill="var(--sand)"/><path d="M3 400 V92 H12 L17 400Z" fill="var(--sand2)"/><path d="M-14 200H14V226H-14ZM-15 280H15V306H-15ZM-13 130H13V150H-13Z" fill="url(#tl)"/><path d="M-20 92H20L15 74H-15Z" fill="var(--dome2)"/><path d="M-12 74C-12 56 0 54 0 42 0 54 12 56 12 74Z" fill="var(--dome)"/></g>
 <g id="dome"><path d="M-62 210V170H62V210Z" fill="var(--sand)"/><path d="M-62 178H62V198H-62Z" fill="url(#tl)"/><path d="M-66 170C-84 108-34 84 0 40 34 84 84 108 66 170Z" fill="var(--dome)"/><path d="M0 40C34 84 84 108 66 170H28C44 116 22 82 0 40Z" fill="var(--dome2)"/><path d="M-44 170C-54 118-20 84 0 40M-16 170C-20 120-8 84 0 40" fill="none" stroke="var(--sky2)" stroke-opacity=".55" stroke-width="3"/><path d="M0 42V18" stroke="var(--sand2)" stroke-width="4"/></g></defs>
@@ -27,11 +35,19 @@
 <g fill="var(--glass)"><path d="M456 222H510V272H456ZM518 222H572V272H518ZM580 222H634V272H580ZM642 222H696V272H642ZM704 222H758V272H704ZM768 222H824L828 272H768ZM518 308H572V356H518ZM580 308H634V356H580ZM642 308H696V356H642ZM704 308H758V356H704ZM772 308H830L833 362H772Z"/></g>
 <path d="M452 308H504V396H452ZM478 308V396" fill="var(--glass)" stroke="#7d0f09" stroke-width="4"/>
 <path d="M548 298H728V304H548Z" fill="#9c150e"/><g fill="#1b2528"><circle cx="540" cy="404" r="25"/><circle cx="766" cy="404" r="25"/></g><g fill="#c9d3d3"><circle cx="540" cy="404" r="11"/><circle cx="766" cy="404" r="11"/></g>
-<path d="M836 372H846V386H836Z" fill="#ffe9a8"/></svg></section>
-<section class="band" id="route"><div class="in"><h2>Yo‘nalish: 6 bekat, 6 dars</h2><ol class="stops" id="stops"></ol></div></section>
-<section class="band fill"><div class="in read"><div><h2>Oxirgi bekat: yakuniy test</h2><p style="margin-top:12px">Har bir darsdan ikkitadan, jami 12 ta savol. Natijadan keyin qaysi darsni takrorlash kerakligi ko‘rinadi.</p></div><div><a class="btn" href="#test">Testni ochish</a></div></div></section>
+<path d="M836 372H846V386H836Z" fill="#ffe9a8"/></svg><p class="chip a" lang="en">Where are you from?</p><p class="chip b" lang="en">I’m from Samarkand.</p></div>
+</div></section>
+<section class="band"><div class="in"><h2 class="sr">Bo‘limlar</h2><div class="cards five" id="parts"></div></div></section>
+<section class="band fill"><div class="in"><h2>To‘rt qadam: o‘rganish, tekshirish, mashq, tahlil</h2><ol class="steps">
+<li><h3>O‘rganing</h3><p>Suhbatni o‘qing va tinglang, grammatika izohi va yangi so‘zlarni ko‘ring.</p></li>
+<li><h3>Tekshiring</h3><p>Dars mashqlarini ishlang. Har bir xatoning izohi yozib beriladi.</p></li>
+<li><h3>Mashq qiling</h3><p>So‘zlarni o‘yinlarda takrorlang, gap tuzgichda zamonlarni solishtiring.</p></li>
+<li><h3>Natijani ko‘ring</h3><p>Natijalar sahifasida har bir dars bo‘yicha eng yaxshi natijangiz turadi.</p></li></ol></div></section>
+<section class="band"><div class="in two mid"><div><h2>Bitta gap, besh zamon</h2><p>Ega, fe’l va zamonni almashtiring, gap qanday o‘zgarishini darhol ko‘rasiz.</p><p class="row"><a class="btn alt" href="#gap">Gap tuzgichni ochish</a></p></div><div id="mini"></div></div></section>
+<section class="band fill"><div class="in"><div class="top"><h2>Mavzular</h2><a href="#darslar">To‘liq katalog</a></div><div class="cards three" id="stops"></div></div></section>
 </div>
 <div id="view" hidden></div>
 </main>
-<footer class="band"><div class="in"><p>Namuna: daraja A2 deb olingan, matn va mashqlar shu sayt uchun yozilgan.</p><p>Natijalar faqat shu qurilmadagi brauzerda saqlanadi, o‘qituvchiga yuborilmaydi.</p></div></footer>
-<script src="lessons.js"></script><script src="app.js"></script></body></html>
+<footer class="band"><div class="in foot"><div><h2>Ingliz tili darslari</h2><p>Namuna: daraja A2 deb olingan, matn va mashqlar shu sayt uchun yozilgan.</p><p>Natijalar faqat shu qurilmadagi brauzerda saqlanadi, o‘qituvchiga yuborilmaydi.</p></div>
+<div><h3>O‘qish</h3><a href="#darslar">Mavzular</a><a href="#materiallar">Materiallar</a><a href="#lugat">Lug‘at</a><a href="#fan">Fan haqida</a></div><div><h3>Mashq</h3><a href="#testlar">Testlar</a><a href="#oyinlar">O‘yinlar</a><a href="#gap">Gap tuzgich</a><a href="#natijalar">Natijalarim</a></div></div></footer>
+<script src="lessons.js?v=2"></script><script src="games.js?v=2"></script><script src="app.js?v=2"></script></body></html>
