@@ -1,8 +1,8 @@
 # Buxgalteriya va soliq uchun ingliz tili
 
-Talabalar uchun kurs sayti: 14 ta unit, atamalar lug‘ati (o‘zbekcha va ruscha), matnlar, mashqlar, testlar va o‘yinlar.
+Talabalar uchun kurs sayti. Sayt matni ingliz tilida: 14 ta unit, atamalar lug‘ati (o‘zbekcha va ruscha), matnlar, mashqlar, testlar va o‘yinlar.
 
-Sayt manzili (GitHub Pages yoqilgandan keyin): https://kkayumova5051-code.github.io/english-site/
+Sayt manzili: https://kkayumova5051-code.github.io/english-site/
 
 ## Fayllar
 

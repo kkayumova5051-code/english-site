@@ -55,7 +55,7 @@ input[type=text],input[type=search],select{min-height:46px;padding:8px 14px;bord
 .fb{margin-top:10px}.fb b{color:var(--tile)}.fb.no b{color:var(--redt)}
 .score{margin:26px 0 0;font-size:18px}.score strong,.big{font:600 42px/1.1 "Source Serif 4",Georgia,serif;display:block;margin-bottom:6px}
 .card{width:100%;max-width:560px;min-height:220px;margin:22px 0 16px;border:0;border-radius:18px;background:var(--deep);color:#fff;cursor:pointer;display:grid;place-content:center;text-align:center;padding:24px;gap:8px}
-.card span{font:600 clamp(28px,5vw,42px)/1.1 "Source Serif 4",Georgia,serif}.card.back{background:#a91810}
+.card>span{font:600 clamp(28px,5vw,42px)/1.1 "Source Serif 4",Georgia,serif}.card.back{background:#a91810}
 .make{display:grid;gap:16px}.make .opts{margin-top:6px;gap:8px}.make output{display:block;padding:22px;border-radius:16px;background:var(--deep);color:#fff}.make output b{display:block;font:600 clamp(24px,3.4vw,34px)/1.2 "Source Serif 4",Georgia,serif;margin-bottom:8px}
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.pairs div{display:grid;gap:10px;align-content:start}.pairs .tok{width:100%;min-height:54px}
 .bar{height:10px;border-radius:9px;background:var(--rule);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--tile)}
