@@ -24,6 +24,8 @@ header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px);align-items:center}
 .hero{background:linear-gradient(120deg,var(--bg) 35%,var(--soft));padding:clamp(28px,4.5vw,64px) max(5vw,16px) clamp(28px,3vw,40px)}
+.school{display:block;width:240px;height:auto;margin-bottom:24px}
+@media(prefers-color-scheme:dark){.school{box-sizing:content-box;padding:12px 16px;border-radius:14px;background:#fff}}
 .hero p{margin:16px 0 22px;font-size:18px;max-width:50ch}
 .nums{display:flex;flex-wrap:wrap;gap:12px 34px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--rule)}.nums div{display:flex;flex-direction:column-reverse}.nums dd{margin:0;font:600 32px/1.1 "Source Serif 4",Georgia,serif}.nums dt{font-size:14px;color:var(--mute)}
 .cards{display:grid;gap:16px}.six{grid-template-columns:repeat(6,minmax(0,1fr))}.six .tile{padding:18px}.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
