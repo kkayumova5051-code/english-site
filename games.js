@@ -2,9 +2,10 @@
 // words: tanlangan darslar so'zlari, all: barcha so'zlar, done(natija): o'yin tugaganda chaqiriladi.
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
 const GAMES = [
-{ id: 'juft', c: 'c1', title: 'So‘z juftlash', text: 'Inglizcha so‘zni o‘zbekcha tarjimasi bilan juftlang. Oltita juftni iloji boricha tez toping.', unit: 'soniya', low: true,
+{ id: 'juft', c: 'c1', title: 'Atama juftlash', text: 'Inglizcha atamani o‘zbekcha tarjimasi bilan juftlang. Oltita juftni iloji boricha tez toping.', unit: 'soniya', low: true,
   start(el, words, all, done, esc) {
-    const P = shuffle(words).slice(0, 6), t0 = Date.now(); let pick = null, left = P.length, miss = 0;
+    const P = [], t0 = Date.now(); for (const w of shuffle(words)) if (P.length < 6 && !P.some(x => x[0] === w[0] || x[1].toLowerCase() === w[1].toLowerCase())) P.push(w);
+    let pick = null, left = P.length, miss = 0;
     const col = (k, a) => `<div>${a.map(w => `<button type="button" class="tok" data-k="${k}" data-n="${P.indexOf(w)}" aria-pressed="false">${esc(w[k])}</button>`).join('')}</div>`;
     el.innerHTML = `<div class="pairs">${col(0, shuffle(P))}${col(1, shuffle(P))}</div><p class="fb" role="status">Avval bir so‘zni, keyin uning juftini bosing.</p>`;
     const msg = el.querySelector('.fb');
@@ -18,7 +19,7 @@ const GAMES = [
     };
     return () => {};
   } },
-{ id: 'tez', c: 'c4', title: 'Bir daqiqa', text: '60 soniya ichida iloji boricha ko‘p so‘zning tarjimasini toping.', unit: 'ta to‘g‘ri',
+{ id: 'tez', c: 'c4', title: 'Bir daqiqa', text: '60 soniya ichida iloji boricha ko‘p atamaning tarjimasini toping.', unit: 'ta to‘g‘ri',
   start(el, words, all, done, esc) {
     let end = Date.now() + 60000, n = 0, bad = 0, wait = 0, w, deck = [];
     const ask = () => {
@@ -38,9 +39,9 @@ const GAMES = [
     };
     tick(); return stop;
   } },
-{ id: 'harf', c: 'c5', title: 'Harflardan so‘z', text: 'O‘zbekcha ma’nosiga qarab, aralashgan harflardan inglizcha so‘zni yig‘ing.', unit: 'ta to‘g‘ri',
+{ id: 'harf', c: 'c5', title: 'Harflardan so‘z', text: 'O‘zbekcha ma’nosiga qarab, aralashgan harflardan inglizcha atamani yig‘ing.', unit: 'ta to‘g‘ri',
   start(el, words, all, done, esc) {
-    const D = shuffle(words.map(w => [w[0].replace(/^to /, '').split(',')[0], w[1]]).filter(w => /^[a-z]{3,}$/.test(w[0]))).slice(0, 6);
+    const D = shuffle(words.map(w => [w[0].toLowerCase(), w[1]]).filter(w => /^[a-z]{3,12}$/.test(w[0]))).slice(0, 6);
     let i = 0, n = 0, L, used, over;
     const draw = () => {
       const [en, uz] = D[i], got = used.map(x => L[x]).join('');
@@ -58,29 +59,11 @@ const GAMES = [
       el.querySelector(over ? '[data-go]' : '.opts .tok')?.focus();
     };
     set(); return () => {};
-  } },
-{ id: 'jamoa', c: 'c3', title: 'Jamoalar bellashuvi', text: 'Dars uchun: so‘zni katta ekranda ko‘rsating, birinchi to‘g‘ri tarjima qilgan jamoaga ball bering.', unit: '', team: true,
-  start(el, words, all, done, esc) {
-    const T = [0, 0]; let deck = shuffle(words), open = false;
-    const draw = () => {
-      const w = deck[0];
-      el.innerHTML = `<p class="big">${esc(w[1])}</p><p class="big" lang="en" style="min-height:1.2em;color:var(--tile)">${open ? esc(w[0]) : ''}</p>
-      <div class="row"><button type="button" class="btn" data-a="open">${open ? 'Keyingi so‘z' : 'Javobni ko‘rsatish'}</button><button type="button" class="btn alt" data-a="add" ${T.length > 3 ? 'disabled' : ''}>Jamoa qo‘shish</button></div>
-      <div class="teams">${T.map((p, i) => `<div><h3>${i + 1}-jamoa</h3><p class="big">${p}</p><button type="button" class="btn" data-p="${i}" aria-label="${i + 1}-jamoaga bir ball qo‘shish">+1 ball</button></div>`).join('')}</div>`;
-    };
-    el.onclick = e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.p) T[b.dataset.p]++;
-      else if (b.dataset.a === 'add') T.push(0);
-      else if (open) { deck.shift(); if (!deck.length) deck = shuffle(words); open = false } else open = true;
-      const q = b.dataset.p ? `[data-p="${b.dataset.p}"]` : '[data-a=open]'; draw(); el.querySelector(q).focus();
-    };
-    draw(); return () => {};
   } }];
 
 // Gap tuzgich
 const SUBJ = ['I', 'You', 'She', 'We', 'They'];
-const VERBS = [['work', 'works', 'working', 'worked', 'in a bank'], ['study', 'studies', 'studying', 'studied', 'English'], ['cook', 'cooks', 'cooking', 'cooked', 'plov'], ['read', 'reads', 'reading', 'read', 'a book'], ['go', 'goes', 'going', 'went', 'to the library']];
+const VERBS = [['record', 'records', 'recording', 'recorded', 'the transaction'], ['pay', 'pays', 'paying', 'paid', 'the tax'], ['check', 'checks', 'checking', 'checked', 'the records'], ['prepare', 'prepares', 'preparing', 'prepared', 'the report'], ['send', 'sends', 'sending', 'sent', 'the invoice']];
 const TENSES = [
   ['Present Simple', 'every day', 'Odat yoki doimiy ish. She bilan darak gapda fe’lga -s qo‘shiladi, inkor va savolda do yoki does keladi.'],
   ['Present Continuous', 'now', 'Ayni paytda davom etayotgan ish: am, is yoki are + fe’l + -ing.'],

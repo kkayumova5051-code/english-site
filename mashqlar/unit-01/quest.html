@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Smart Tax Quest</title>
+<style>:root{--bg:#effbff;--ink:#132238;--card:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1b2d;--ink:#eaf3ff;--card:#1b2b45;color-scheme:dark}}:root[data-theme=dark]{--bg:#0f1b2d;--ink:#eaf3ff;--card:#1b2b45;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:14px}
+h1{text-align:center;color:#d0246f;font-size:clamp(34px,8vw,52px);margin:8px}#map{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button{font:700 17px system-ui;border:0;border-radius:14px;padding:11px 16px;background:var(--c);color:#fff;cursor:pointer}
+#box{--c:#6630d9;background:var(--card);border:5px solid var(--c);border-radius:26px;padding:18px;margin-top:14px}#box button{display:block;width:100%;margin:8px 0;text-align:left}
+#bar{height:14px;background:#8883;border-radius:9px;overflow:hidden}#bar i{display:block;height:100%;background:var(--c)}label{display:block;margin:8px 0}.text{background:var(--bg);border-radius:14px;padding:12px}</style>
+<a href="../../index.html#unit-1" style="display:inline-block;margin:10px 16px;padding:10px 0;font:600 16px system-ui,sans-serif;color:inherit">← Saytga qaytish</a>
+<main><h1>Smart Tax Quest</h1><div id=map></div><div id=box aria-live=polite></div></main>
+<script>
+const box=document.getElementById('box');
+const L=[['Vocabulary','#c2246a'],['Reading','#1763c6'],['Listening','#0a7a57'],['Case study','#a94d00'],['Speaking','#6630d9']];
+const read='<p class=text><b>Nodira’s first tax return.</b> Nodira works as a freelance designer. In her first year she saved every contract but threw away most of her receipts. In February an accountant explained that a business expense must be proved. Nodira could show receipts for her new computer but not for her design software. As a result, only the computer was considered. Her taxable income was higher than she expected. Since then, she has photographed each receipt on the day of purchase.</p>';
+const audio='Welcome to the accounts department. On your first day, you will not prepare any tax returns. Instead, you will sort last month’s invoices by date. Then you will match each invoice with a payment. If an invoice has no payment, mark it in yellow. Send your list to Ms Karimova before four o’clock.';
+// question: [text, options (first is correct), hint]
+const Q=[[
+['Money brought in from sales is…',['revenue','expense','deduction'],'It is the top line of the income statement.'],
+['A tax asset or liability caused by timing differences is…',['deferred tax','withholding tax','value added tax'],'Think “postponed”.'],
+['The amount that can be taxed is the…',['tax base','audit','fiscal year'],'It is the foundation of the calculation.'],
+['A book or file of accounts is a…',['ledger','tribute','token'],'Accountants keep it up to date.'],
+['Obeying tax laws is called…',['compliance','exemption','bookkeeping'],'The verb is “comply”.']],
+[['What did Nodira keep in her first year?',['Every contract','Every receipt','Nothing'],'Look at sentence two.'],
+['Why was the software not considered?',['She had no receipt','It was too cheap','It was a gift'],'An expense must be proved.'],
+['Her taxable income was…',['higher than expected','lower than expected','exactly as expected'],'Read the sentence before the last one.'],
+['What does she do now?',['Photographs receipts immediately','Hires a designer','Keeps only contracts'],'Read the last sentence.']],
+[['What is the first task?',['Sort invoices','Prepare tax returns','Call customers'],'Listen for “instead”.'],
+['What is marked in yellow?',['Invoices with no payment','Paid invoices','Old contracts'],'It concerns something missing.'],
+['When is the list due?',['Before four','At five','Next month'],'Listen to the last sentence.']]];
+// case study: [situation, [choice, next step, points, consequence]]
+const C=[['You are the accountant of a small shop. The owner asks you to leave yesterday’s cash sales out of the records.',[['Refuse and explain the law',1,2,'The owner is annoyed but listens.'],['Agree just this once',2,0,'The cash and the stock records no longer match.']]],
+['The owner says, “Then help me pay less tax.”',[['Check which expenses can legally be deducted',3,2,'You find rent and delivery receipts.'],['Add some invented expenses',2,0,'There are no documents to support them.']]],
+['An auditor arrives and finds a problem.',[['Tell the truth and correct the records',3,1,'The extra tax is paid and a new control system starts.'],['Deny everything',3,0,'The evidence is clear and the penalty grows.']]]];
+let lv=0,queue,first,done=[],score={},step,pts,streak;
+const el=(h)=>box.innerHTML=h;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;box.append(b)}
+L.forEach(([n,c],i)=>{const b=document.createElement('button');b.textContent=n;b.style.background=c;b.onclick=()=>start(i);document.getElementById('map').append(b)});
+function start(i){speechSynthesis?.cancel();lv=i;box.style.setProperty('--c',L[i][1]);if(i<3){queue=[...Q[i]];first=0;streak=0;tried=new Set();ask()}else if(i==3){step=0;pts=0;story('')}else speak()}
+let tried;
+function ask(){if(!queue.length){score[lv]=first+'/'+Q[lv].length+' first time';return finish()}
+const [t,o,h]=queue[0],done=Q[lv].length-queue.length;
+el('<div id=bar><i style="width:'+100*done/Q[lv].length+'%"></i></div>'+(lv==1?read:'')+'<h2>'+t+'</h2>');
+if(lv==2){btn('Play recording',()=>{const u=new SpeechSynthesisUtterance(audio);u.lang='en-GB';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)});box.insertAdjacentHTML('beforeend','<details><summary>No sound? Read the script</summary><p>'+audio+'</p></details>')}
+const msg=document.createElement('p');
+[...o].sort(()=>Math.random()-.5).forEach(x=>btn(x,()=>{if(x===o[0]){if(!tried.has(t)){first++;streak++}queue.shift();msg.textContent='Correct!'+(streak>2?' '+streak+' in a row!':'');box.querySelectorAll('button').forEach(b=>b.disabled=true);btn('Continue',ask)}else{tried.add(t);streak=0;msg.textContent='Not yet. Hint: '+h+' This question will return.';queue.push(queue.shift());box.querySelectorAll('button').forEach(b=>b.disabled=true);btn('Continue',ask)}}));box.append(msg)}
+function story(note){if(step>=C.length){score[3]=pts+'/5';return finish(note+' Explain to a partner which decision mattered most, and why.')}
+const [s,ch]=C[step];el('<p>'+note+'</p><h2>'+s+'</h2>');ch.forEach(([t,n,p,r])=>btn(t,()=>{pts+=p;step=n;story(r)}))}
+function speak(){const T=['Explain revenue and expense using a shop as an example.','Tell Nodira’s story in the past tense.','Advise a new business owner about records.','Compare tax today with tax in Ancient Egypt.'];let n=60,tm;
+el('<h2>'+T[Math.random()*T.length|0]+'</h2><p>Speak for one minute. Record yourself on a voice app if your teacher allows it.</p><p id=clock></p>');
+btn('Start 60 seconds',e=>{e.target.disabled=true;tm=setInterval(()=>{const c=document.getElementById('clock');if(!c)return clearInterval(tm);c.textContent=--n+' s';if(!n){clearInterval(tm);c.textContent='Time is up. Check yourself below.'}},1000)});
+['I answered the question.','I used three new terms.','I gave an example.','I used a past passive or a linking word.'].forEach(x=>box.insertAdjacentHTML('beforeend','<label><input type=checkbox> '+x+'</label>'));
+btn('Save my self-check',()=>{score[4]=box.querySelectorAll(':checked').length+'/4 self-check';finish()})}
+function finish(note=''){el('<h2>Level complete</h2><p>'+note+'</p>'+L.map(([n],i)=>'<p>'+(score[i]?'★ ':'☆ ')+n+': '+(score[i]||'not done')+'</p>').join(''));const n=L.findIndex((x,i)=>!score[i]);if(n>=0)btn('Next: '+L[n][0],()=>start(n));else box.insertAdjacentHTML('beforeend','<p><b>Quest complete!</b> Show this screen to your teacher.</p>')}
+start(0);
+</script>
